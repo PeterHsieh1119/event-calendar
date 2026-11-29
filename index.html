@@ -578,7 +578,7 @@ const HARDCODED_KEY = "";
 /* 跟 sw.js 的 CACHE 同一個字串。按「更新」時會去抓 sw.js 比對，
    不一樣就代表網站本身有新版，要清快取並重新載入——只重抓資料是不夠的。
    兩邊走鐘的話煙霧測試會擋下來。 */
-const APP_VER = "evcal-9eba018b";
+const APP_VER = "evcal-4c1b2850";
 
 const WATCH=[
  {s:"NVDA",n:"NVDA",anchor:"2026-08-26",cat:"earn3",t:"AMC"},
@@ -729,10 +729,12 @@ function saveRegimeLocal(){
   REGIME_LOCAL={values:{...R},ts:iso(TODAY)};
   try{localStorage.setItem(GKEY,JSON.stringify(REGIME_LOCAL));}catch(e){}
 }
-let REGIME_SUPERSEDED=null;
+let REGIME_SUPERSEDED=null, REGIME_HIST=null;
 function applyRegime(j){
   if(!j||!j.values||!Object.keys(j.values).length)return;   // 空檔案＝routine 還沒設過
   REGIME_META=j;
+  // hist 是歷史紀錄不是使用者設定，所以在手動覆蓋那一關之前就先收下來。
+  if(j.hist&&typeof j.hist==="object")REGIME_HIST=j.hist;
   const asof=j.asof||String(j.generated||"").slice(0,10);
   // 手動覆蓋只擋到 routine 下一次重設為止。不設這個期限的話，
   // 按過一次按鈕就等於把環境永遠凍住，之後 routine 再怎麼更新都進不來。
@@ -743,6 +745,31 @@ function applyRegime(j){
   }
   Object.entries(j.values).forEach(([k,v])=>{if(k in R&&isFinite(v))R[k]=+v;});
 }
+
+/* 逐週的環境歷史。regime.json 每週被整檔覆蓋寫入，所以「上一週那五格是多少」
+   原本只存在 git 裡——而淺複製的 clone 連 git 都查不到（2026-11-29 實測只回溯到 11-08，
+   更早的三個月已經查不到了）。這跟 policy.json 的 hist 是同一類風險：斷掉就補不回來。
+   存它的理由不是為了顯示，是為了讓回測能用「當時生效的環境」而不是「今天的環境」
+   給歷史事件計分——data/backtest.json 的第一條 caveat 從一開始就寫著這個限制。
+   沒有這一條，任何跟環境有關的參數（例如 score() 裡 shock 的映射方向，
+   routines/weekly.md 任務四第 7 項那個候選）都沒辦法回測，
+   因為全部歷史事件都是用同一組今天的值算出來的，環境這個維度在樣本裡是常數。
+   注意：這裡刻意**不**接進 score()。接進去會讓網站上每一筆歷史事件的分數都改掉，
+   而使用者看到的分數必須是「用現在的環境看這件事有多大」，不是考古。 */
+function regimeAt(d){
+  const def={}; REGIME_DEF.forEach(r=>def[r.k]=r.v);
+  const H=REGIME_HIST;
+  const keys=H?Object.keys(H).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&H[k]&&typeof H[k]==="object").sort():[];
+  if(!keys.length)return {v:{...def,...R},asof:null,extrapolated:true};
+  let use=null;
+  for(const k of keys){if(k<=d)use=k;else break;}
+  const ex=(use===null);
+  if(ex)use=keys[0];     /* 比最早一筆還早的日期：只能用最早那一組，標成外插讓呼叫方自己決定要不要採用 */
+  const got=H[use],v={...def};
+  Object.keys(def).forEach(k=>{if(isFinite(got[k]))v[k]=+got[k];});
+  return {v:v,asof:use,extrapolated:ex};
+}
+
 function clearRegimeLocal(){
   REGIME_LOCAL=null;
   try{localStorage.removeItem(GKEY);}catch(e){}

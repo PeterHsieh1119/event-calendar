@@ -96,7 +96,9 @@ const EXPORT = "\n;globalThis.__T={CAT:CAT,PXD0:PXD0,TOD:TOD,REGIME_DEF:REGIME_D
   // 第 32 組要用的：只是把既有的東西露出來，沒有改動任何既有斷言。
   "applyCalib:applyCalib,NOCALIB:NOCALIB,getCALIB:function(){return CALIB;},"+
   // 第 33 組要用的：同樣只是把既有的東西露出來，沒有改動任何既有斷言。
-  "TLPPD:TLPPD,defaultPPD:defaultPPD,getPPD:function(){return PPD;}};\n";
+  "TLPPD:TLPPD,defaultPPD:defaultPPD,getPPD:function(){return PPD;},"+
+  // 第 34 組要用的：同樣只是把既有的東西露出來，沒有改動任何既有斷言。
+  "regimeAt:regimeAt,applyRegime:applyRegime};\n";
 
 try {
   vm.createContext(sandbox);
@@ -1587,6 +1589,120 @@ catKeys.forEach((k) => {
   ok("33 開場會把縮放鈕的高亮搬到實際生效的那一顆（syncPpdChips 有被呼叫）",
     /function syncPpdChips\(/.test(html) && /\n\s*syncPpdChips\(\);/.test(html),
     "index.html 裡找得到定義與呼叫");
+}
+
+/* ── 34. 環境的逐週歷史 regimeAt()：回測要用「當時生效的環境」而不是「今天的環境」 ──
+   背景：data/regime.json 每週被整檔覆蓋寫入，上一週那五格是多少原本只存在 git 裡，
+   而淺複製的 clone 連 git 都查不到（2026-11-29 實測只回溯到 11-08）。
+   data/backtest.json 的第一條 caveat 從第一天就寫著這個限制：
+   「過去的事件是用今天的環境設定重新計分的，不是當時的環境」。
+   沒有逐週歷史，任何跟環境有關的參數（weekly.md 任務四第 7 項那個 shock 映射方向）
+   都無法回測，因為環境這個維度在整個樣本裡是常數。
+   退掉 index.html 裡的 regimeAt／REGIME_HIST，這一整組會紅。 */
+{
+  const hasFn = typeof T.regimeAt === "function";
+  ok("34 regimeAt 存在", hasFn);
+
+  if (hasFn) {
+    /* (1) 沒有 hist 的時候要安靜退回「現在這一組」並把 extrapolated 標起來，
+           不能丟例外——舊的 regime.json（沒有 hist 欄位）必須還讀得進去。 */
+    T.applyRegime({ values: { shock: 1, infl: 1, pivot: 0.6, vol: 1, conc: 1 }, asof: "2020-01-01" });
+    const bare = T.regimeAt("2026-06-01");
+    ok("34 沒有 hist 時 regimeAt 不丟例外、asof 回 null、標成外插",
+      bare && bare.asof === null && bare.extrapolated === true,
+      JSON.stringify(bare && { asof: bare.asof, ex: bare.extrapolated }));
+    ok("34 沒有 hist 時五格齊全",
+      bare && ["shock", "infl", "pivot", "vol", "conc"].every((k) => isFinite(bare.v[k])),
+      JSON.stringify(bare && bare.v));
+
+    /* (2) 有 hist 的時候要挑「日期小於等於它、而且最接近的那一筆」。
+           挑錯方向（挑到之後那一筆）＝前視偏誤，回測會偷看未來的環境。 */
+    T.applyRegime({
+      values: { shock: -1, infl: 1, pivot: 1, vol: 0, conc: 0.5 }, asof: "2026-03-01",
+      hist: {
+        "2026-01-05": { shock: 1, infl: 1, pivot: 0, vol: 1, conc: 1 },
+        "2026-02-09": { shock: 0, infl: 0.5, pivot: 0.6, vol: 0.4, conc: 0.5 },
+        "2026-03-01": { shock: -1, infl: 1, pivot: 1, vol: 0, conc: 0.5 },
+        "bogus": { shock: 9 },
+      },
+    });
+    eq("34 落在兩筆之間時取前一筆（2026-02-20 → 02-09）", T.regimeAt("2026-02-20").asof, "2026-02-09");
+    eq("34 落在兩筆之間時取到的是前一筆的值，不是後一筆的", T.regimeAt("2026-02-20").v.shock, 0);
+    eq("34 正好等於某一筆的日期時取那一筆本身（邊界）", T.regimeAt("2026-02-09").asof, "2026-02-09");
+    eq("34 晚於最後一筆時取最後一筆", T.regimeAt("2026-12-31").asof, "2026-03-01");
+    eq("34 晚於最後一筆時不會偷看未來，值就是最後一筆的", T.regimeAt("2026-12-31").v.vol, 0);
+    ok("34 日期格式不對的 key 被濾掉（不會被排序排到最前面而選中）",
+      T.regimeAt("2026-02-20").v.shock === 0 && T.regimeAt("2026-01-05").asof === "2026-01-05",
+      JSON.stringify(T.regimeAt("2026-02-20")));
+
+    /* (3) 比最早一筆還早的日期只能外插，而且一定要標出來。
+           不標的話 backtest 的 icHist 會把「其實不知道當時環境」的筆算進分母，
+           那句「用當時的環境計分」就是假的。 */
+    const early = T.regimeAt("2025-06-30");
+    ok("34 早於 hist 第一筆的日期標成外插，並退回最早那一筆",
+      early.extrapolated === true && early.asof === "2026-01-05",
+      JSON.stringify({ asof: early.asof, ex: early.extrapolated }));
+    ok("34 落在 hist 範圍內的日期不標外插",
+      T.regimeAt("2026-02-20").extrapolated === false);
+
+    /* (4) regimeAt 只能是唯讀的查詢，不可以順手改掉現在生效的 R——
+           網站上使用者看到的分數必須是「用現在的環境看這件事有多大」，不是考古。
+           backtest.js 是自己 Object.assign 進 R 再還原的，那是呼叫方的責任。 */
+    const before = JSON.stringify(T.R);
+    T.regimeAt("2026-01-05"); T.regimeAt("2025-01-01"); T.regimeAt("2026-12-31");
+    eq("34 regimeAt 不會改動現在生效的 R（唯讀查詢）", JSON.stringify(T.R), before);
+
+    /* (5) 回傳的物件要是複本，呼叫方改它不能汙染下一次查詢。 */
+    const g1 = T.regimeAt("2026-02-20"); g1.v.shock = 123;
+    eq("34 回傳的 v 是複本，改它不會汙染下一次查詢", T.regimeAt("2026-02-20").v.shock, 0);
+  }
+
+  /* (6) 實際的 data/regime.json 必須真的帶著 hist，而且每一筆都是合法的五格。
+         沒有這一條，上面那些都只是在測一個沒有人餵資料的函式。 */
+  const rgRaw = fs.readFileSync(path.join(ROOT, "data/regime.json"), "utf8");
+  const rg = JSON.parse(rgRaw);
+  const hk = rg.hist ? Object.keys(rg.hist).filter((k) => /^\d{4}-\d{2}-\d{2}$/.test(k)).sort() : [];
+  ok("34 data/regime.json 帶著 hist，而且至少有一筆",
+    hk.length >= 1, "拿到 " + hk.length + " 筆");
+  ok("34 hist 每一筆都是完整合法的五格（範圍與 validate_data.py 同一組）",
+    hk.every((k) => {
+      const v = rg.hist[k], lim = { shock: [-1, 1], infl: [0, 1], pivot: [0, 1], vol: [0, 1], conc: [0, 1] };
+      return v && Object.keys(lim).every((f) =>
+        typeof v[f] === "number" && v[f] >= lim[f][0] && v[f] <= lim[f][1]);
+    }), hk.join("／"));
+  ok("34 hist 最後一筆就是這一週的 asof（每週寫 regime.json 時要一起補進 hist）",
+    hk.length >= 1 && hk[hk.length - 1] === rg.asof,
+    "hist 最後 " + (hk[hk.length - 1] || "—") + " vs asof " + rg.asof);
+  const hLast = hk.length >= 1 ? rg.hist[hk[hk.length - 1]] : null;
+  ok("34 hist 最後一筆的值跟 values 一致（同一週不能有兩組不同的設定）",
+    !!hLast && ["shock", "infl", "pivot", "vol", "conc"]
+      .every((f) => hLast[f] === rg.values[f]),
+    JSON.stringify(hLast) + " vs " + JSON.stringify(rg.values));
+
+  /* (7) backtest.js 必須真的用 regimeAt，而且用完要還原 R。
+         只存歷史、回測不讀它的話，這一整項等於沒做。 */
+  const bt = fs.readFileSync(path.join(ROOT, "scripts/backtest.js"), "utf8");
+  ok("34 backtest.js 有呼叫 regimeAt", /T\.regimeAt\(/.test(bt));
+  ok("34 backtest.js 算完歷史環境後會把 R 還原（有 R_NOW 快照並 assign 回去）",
+    /const R_NOW = \{ \.\.\.T\.R \}/.test(bt) && /Object\.assign\(T\.R, R_NOW\)/.test(bt));
+  ok("34 backtest.js 把外插的筆排除在 icHist 之外（rEx 過濾）",
+    /filter\(\(r\) => !r\.rEx\)/.test(bt));
+
+  /* (8) 寫出來的 data/backtest.json 要帶著新的三個欄位，
+         而且 histCoverage 不能宣稱覆蓋超過總筆數。 */
+  const btj = JSON.parse(fs.readFileSync(path.join(ROOT, "data/backtest.json"), "utf8"));
+  ok("34 backtest.json 有 icHist／icNowSame／histCoverage",
+    btj.icHist && btj.icNowSame && btj.histCoverage,
+    Object.keys(btj).join("／"));
+  ok("34 histCoverage 的覆蓋筆數不超過總筆數（涵蓋率不能超過 100%）",
+    btj.histCoverage && btj.histCoverage.events <= btj.histCoverage.eventsTotal
+      && btj.histCoverage.days <= btj.histCoverage.daysTotal,
+    JSON.stringify(btj.histCoverage));
+
+  /* (9) 這一組跑完一定要把真正的 regime.json 放回去，
+         否則後面（將來新增的第 35 組起）會拿到測試用的假環境。 */
+  T.applyRegime(rg);
+  eq("34 跑完把真正的 regime.json 放回去（shock 回到檔案裡的值）", T.R.shock, rg.values.shock);
 }
 
 /* ── 報告 ── */

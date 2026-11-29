@@ -77,7 +77,7 @@ const m = html.match(/<script>([\s\S]*?)<\/script>/);
 if (!m) { console.error("找不到 index.html 裡的 <script> 區塊"); process.exit(1); }
 const EXPORT = "\n;globalThis.__T={CAT:CAT,score:score,session:session,dayScore:dayScore," +
   "mergeRemote:mergeRemote,applyRegime:applyRegime,applyRemoteReviews:applyRemoteReviews," +
-  "applyPolicy:applyPolicy," +
+  "applyPolicy:applyPolicy,regimeAt:regimeAt,R:R," +
   "getEVENTS:function(){return EVENTS;}};\n";
 vm.createContext(sandbox);
 vm.runInContext(m[1] + EXPORT, sandbox, { filename: "index.html<script>", timeout: 20000 });
@@ -91,6 +91,8 @@ const px = readJSON("px.json");
 // policy.json 同理——意外空間那一項只有載入它才算得出來，不載入的話回測量到的
 // 是一組網站上根本不存在的分數（polSurprise 只看事件吸收日之前的序列，沒有前視）。
 try { T.applyRegime(readJSON("regime.json")); } catch (e) {}
+// 網站當下在用的那一組，每次用歷史環境算完都要還原回來，否則後面的筆會被前一筆汙染。
+const R_NOW = { ...T.R };
 try { T.applyPolicy(readJSON("policy.json")); } catch (e) {}
 try {
   const r = readJSON("reviews.json");
@@ -145,9 +147,18 @@ EVENTS.forEach((e) => {
   const d = absorbDay(e);
   if (!d || d < first || !(d in ret) || !(d in sd20) || !(sd20[d] > 0)) return;
   const sc = T.score(e);
+  // 同一筆事件再用「它被吸收那一天實際生效的環境」算一次。
+  // data/regime.json 的 hist 是 2026-11-29 那一趟加的，在那之前沒有逐週紀錄，
+  // 所以早於第一筆的事件只能外插（regimeAt 會把 extrapolated 標起來），
+  // 這些筆不計入 icHist 的分母——否則「用當時環境」這句話會是假的。
+  const h = T.regimeAt(d);
+  Object.assign(T.R, h.v);
+  const scH = T.score(e);
+  Object.assign(T.R, R_NOW);
   rows.push({
     date: e.date, day: d, cat: e.cat, title: e.title,
     s: sc.s, gap: sc.gap,
+    sH: scH.s, gapH: scH.gap, rAsof: h.asof, rEx: h.extrapolated,
     move: ret[d], z: Math.abs(ret[d]) / sd20[d],
   });
 });
@@ -210,9 +221,15 @@ EVENTS.forEach((e) => {
   if (!byDay.has(d)) byDay.set(d, []);
   byDay.get(d).push(e);
 });
-const dayRows = [...byDay.entries()].map(([d, list]) => ({
-  day: d, n: list.length, s: T.dayScore(list), z: Math.abs(ret[d]) / sd20[d],
-})).sort((a, b) => (a.day < b.day ? -1 : 1));
+const dayRows = [...byDay.entries()].map(([d, list]) => {
+  const z = Math.abs(ret[d]) / sd20[d];
+  const s = T.dayScore(list);
+  const h = T.regimeAt(d);
+  Object.assign(T.R, h.v);
+  const sH = T.dayScore(list);
+  Object.assign(T.R, R_NOW);
+  return { day: d, n: list.length, s, z, sH, rEx: h.extrapolated };
+}).sort((a, b) => (a.day < b.day ? -1 : 1));
 
 /* 分類型的平均分數與平均 z。兩欄擺在一起才看得出模型錯在哪裡：
    排序沒有預測力的時候，IC 這個單一數字只會說「沒用」，說不出是哪一類被高估或低估。 */
@@ -244,6 +261,30 @@ const icDay = rankIC(dayRows.map((r) => r.s), dayRows.map((r) => r.z));
 const dS = deciles(rows, "s");
 const spread = (dS.length === 10) ? r2(dS[9].z - dS[0].z) : null;
 
+/* 「當時的環境」那一組。只用 regimeAt 真的查得到紀錄的那些筆（rEx=false），
+   外插的筆排除掉——不排的話這一組會退化成跟上面那一組幾乎一樣，
+   而且還假裝自己用了當時的環境。涵蓋率寫在 histCoverage 裡，
+   樣本太小的時候 icHist 不該被當成結論。 */
+const rowsH = rows.filter((r) => !r.rEx);
+const dayRowsH = dayRows.filter((r) => !r.rEx);
+const icHist = {
+  score: rowsH.length >= 3 ? r3(rankIC(rowsH.map((r) => r.sH), rowsH.map((r) => r.z))) : null,
+  gap: rowsH.length >= 3 ? r3(rankIC(rowsH.map((r) => r.gapH), rowsH.map((r) => r.z))) : null,
+  day: dayRowsH.length >= 3 ? r3(rankIC(dayRowsH.map((r) => r.sH), dayRowsH.map((r) => r.z))) : null,
+};
+/* 同一組筆數下「今天的環境」算出來的 IC，拿來跟 icHist 比才是公平的對照——
+   跟全樣本的 ic 比會混進樣本大小的差異。 */
+const icNowSame = {
+  score: rowsH.length >= 3 ? r3(rankIC(rowsH.map((r) => r.s), rowsH.map((r) => r.z))) : null,
+  day: dayRowsH.length >= 3 ? r3(rankIC(dayRowsH.map((r) => r.s), dayRowsH.map((r) => r.z))) : null,
+};
+const histCoverage = {
+  events: rowsH.length, eventsTotal: rows.length,
+  days: dayRowsH.length, daysTotal: dayRows.length,
+  from: rowsH.length ? rowsH[0].rAsof : null,
+  weeks: [...new Set(rows.map((r) => r.rAsof).filter(Boolean))].sort().length,
+};
+
 const out = {
   generated: new Date().toISOString().replace(/\.\d+Z$/, "Z"),
   asof: todayISO,
@@ -252,6 +293,7 @@ const out = {
   nDays: dayRows.length,
   benchmark: "QQQ",
   ic: { score: r3(icS), gap: r3(icGap), day: r3(icDay) },
+  icHist, icNowSame, histCoverage,
   spread,
   baseline,
   deciles: dS,
@@ -263,7 +305,7 @@ const out = {
     "ic.day 是把同一天的事件用 dayScore 合起來之後再算一次——同一天多個事件時實際變動分不乾淨，" +
     "所以事件層級的 IC 天生偏低，日層級那個比較乾淨。",
   caveats: [
-    "樣本內：過去的事件是用「今天的環境設定」重新計分的，不是當時的環境。這回答的是「這組分數排得準不準」，不是「當時照它做會賺多少」。",
+    "樣本內：ic 那一組是用「今天的環境設定」重新計分的。2026-11-29 起 data/regime.json 開始累積逐週的 hist，所以另外給了 icHist（用事件被吸收那一天實際生效的環境計分）與 icNowSame（同一批筆、今天的環境，公平對照）；涵蓋率看 histCoverage，hist 之前的事件不計入。兩組都是樣本內，回答的是「這組分數排得準不準」，不是「當時照它做會賺多少」。",
     "px.json 只有兩年，低頻事件（期中選舉、年度基準修正）樣本數是個位數甚至 0，分類型的數字不要單獨拿來改參數。",
     "只量幅度不量方向：z 取的是絕對值。衝擊分數本來就只說「會不會動」，不說往哪邊動。",
     "推算日（est）的事件帶著 0.94 的折扣進來，校準係數用的是當下 reviews.json 的狀態。這兩項變動時要重跑。",
@@ -283,3 +325,7 @@ console.log(`樣本 ${out.n} 筆事件 / ${out.nDays} 個交易日（${out.windo
 console.log(`rank IC  事件層級 分數 ${out.ic.score}  落差 ${out.ic.gap}  ｜ 日層級 ${out.ic.day}`);
 console.log(`十分位 平均 z：` + dS.map((d) => d.d + ":" + d.z).join("  "));
 console.log(`第十分位 − 第一分位 = ${out.spread} 個標準差`);
+console.log(`環境歷史 regime.json hist 共 ${histCoverage.weeks} 週（自 ${histCoverage.from || "—"}），`
+  + `覆蓋 ${histCoverage.events}/${histCoverage.eventsTotal} 筆事件、${histCoverage.days}/${histCoverage.daysTotal} 個交易日`);
+console.log(`  同一批筆：當時環境 日層級 ${icHist.day}　今天環境 日層級 ${icNowSame.day}`
+  + (histCoverage.days < 30 ? "（樣本太小，還不能當結論，每週會自己長）" : ""));
