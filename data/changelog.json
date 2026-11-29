@@ -1,5 +1,9 @@
 [
  {
+  "date": "2026-11-30",
+  "text": "daily：清理 curated.json 4 筆過期（9/29 Williams 談話、OpenAI DevDay、9/30 MU 財報／PCE，皆已超過 60 天）；重查 priced.json 既有 6 筆（非農／FOMC／AVGO／CPI／Oracle／政府撥款期限），政府撥款期限 pxd 依 Kalshi 最新 43.8～44.2% 機率（較上趟 38～44% 區間更貼近 50/50）下修至 0.30；IBKR 連接器故障第 38 天（AVGO／Oracle 財報持續用類型先驗）；回報上一次 daily routine commit 其實是 11-26，11-27～11-29 連續 3 天空窗，排程有缺口。px.json 歸因檢查近三交易日 z-score 均未達門檻，無新事件；Oracle／台積電／台灣央行日期查無新變化，不更正。"
+ },
+ {
   "date": "2026-11-29",
   "text": "weekly：補 12/23 PCE（規則引擎推 12/31，BEA 排程實際早 8 天）與 12/23 Q3 GDP 終值、11/24 歸因缺口一筆 headline（費半 −7.88% 而那斯達克100 僅 −1.99%、VIX 沒動＝半導體部位回吐）；環境五格全不動但 basis／asof 重寫（修掉上一週 shock 檢定條件漏寫「股票往哪邊走」）；校正：乾淨樣本無一類可用（只有 headline 過門檻、而它本來就不該校準）；工程改進：regime.json 加逐週 hist、新增唯讀 regimeAt()、backtest.js 改用當時生效的環境算 icHist／icNowSame／histCoverage，煙霧測試第 34 組 23 條"
  },

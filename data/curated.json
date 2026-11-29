@@ -1,46 +1,6 @@
 {
- "generated": "2026-11-29T13:19:37Z",
+ "generated": "2026-11-29T23:09:56Z",
  "items": [
-  {
-   "date": "2026-09-29",
-   "kind": "N",
-   "cat": "product",
-   "t": "13:00",
-   "est": false,
-   "title": "OpenAI DevDay 2026（Sam Altman 主題演講）",
-   "note": "【怎麼進來的】每週前瞻掃描（任務一），日曆上原本完全沒有這一筆。【事件】OpenAI 年度開發者大會，9/29（週二）於舊金山 Fort Mason 舉行，現場限約 1,500 名開發者，Sam Altman 的開場 Keynote 於 10:00 PT（美東 13:00）免費直播，其餘場次會後上線。今年另外擴充成八個城市的 DevDay Exchange 巡迴（Bengaluru 10/16、東京 10/20、首爾 10/22、柏林 10/26、巴黎 10/28、倫敦 11/3、聖保羅 11/6、墨西哥城 11/10）——那些是衛星場，規模與新資訊量都遠小於主場，不另立條目。【為什麼值得記】9/21 那天的歸因缺口就是 AI 應用端的消息（Meta Muse 登上 App Store 免費榜第一，QQQ +2.77%、z=3.33，見同檔 2026-09-21 條目），在目前這個部位擁擠、vol 在年度第 7 百分位的環境裡，AI 端的產品消息確實推得動費半與那斯達克。【cat 與 kind】product、分子端 N：動的是「未來能賺多少」的預期（模型能力與 API 定價會直接改變應用端與算力端的營收預估），不是折現率。【怎麼讀，不要高估】product 的 B 只有 18，這是刻意的：同檔 2026-09-09 Apple 秋季發表會那筆已經記過同一個結論——年度大場合當天的指數變動常常小到不顯著，真正的資訊在供應鏈與個股。這一筆要看的是次日費半與 AI 應用股，不是當天的 QQQ。",
-   "src": "OpenAI 官方（devday.openai.com、openai.com/index/devday-2026、events.openai.com/devdayexchange2026）為第一級，但該網域在此環境連不出去，內容轉引自 explainx.ai『OpenAI DevDay 2026: Sept 29 SF + Livestream Guide』、cynoteck.com、beri.net、AlphaSignal『OpenAI Takes DevDay 2026 Global With 8-City Developer Tour』、datastudios.org（多方獨立轉述交叉一致：9/29、Fort Mason、10:00 PT Keynote 免費直播、八城巡迴日期；皆第三級，WebSearch 摘要，未讀官方原文）"
-  },
-  {
-   "date": "2026-09-29",
-   "kind": "D",
-   "cat": "minutes",
-   "t": "14:00",
-   "est": false,
-   "title": "紐約聯儲主席 Williams：政策行動後『不急』，10月升息機率單日腰斬",
-   "note": "【怎麼進來的】daily routine 例行掃描臨時 Fed 官員談話（任務二），這次是因為它直接驅動了本趟 priced.json 非農與 CPI 兩筆 pxd 的大幅調整，不只是補充背景。【事件】紐約聯儲主席 Williams 9/29（週二）14:00 ET 在紐約州水牛城大學（University at Buffalo）發表經濟展望與貨幣政策演說，核心一句是『在我們 9 月會議採取的政策行動之後，不需要急著動作』（with the policy action we took at our September meeting, there is no need for urgency），同時仍保留『今年稍晚可能還需要再一次升息』的基本情境，但強調這只是他自己的預測，要看後續數據。【市場反應】CME 聯邦資金期貨隱含的 10/28 會議單次結果升息機率，從 09-28 收盤的 70.8%（data/policy.json，cumBp 17.71）當天就跌到 09-29 的 50.9%（cumBp 12.73），Polymarket 的『10 月不動』合約同日跳升約 27 個百分點（從約 33% 到 60%）。【這不是唯一驅動，隔天還有疊加】09-30 公布的 8 月核心 PCE（3.0%，低於預期 3.3%）把這段鴿派重定價再往前推一段（10-28 cumBp 進一步降到 10-01 的 8.6，見同檔 2026-09-30 PCE 條目補記）——兩件事只隔一天，複盤與 priced.json 的 basis 都要把兩個來源分開記，不要只歸因給其中一個。【為什麼 cat 選 minutes】跟同檔既有的 Fed 官員談話事件（Barr 9/23、Williams／Jefferson 9/22、Waller 9/3）用同一個代碼，這一類事件動的是政策路徑，屬分母端。",
-   "src": "Reuters（經 Investing.com 轉載）2026-09-29『Fed's Williams sees no urgency for next Fed rate hike』、24/7 Wall St. 2026-09-30『Williams Says the Fed Has Time. October Rate Hike Odds Fell Below a Coin Flip』、New York Fed 官方新聞稿 2026-09-18（媒體顧問，確認 9/29 14:00 ET 水牛城場次，newyorkfed.org 為第一級但該網域連不出去）（皆第三級，WebSearch 摘要，未讀 newyorkfed.org 演講全文原文）／Polymarket 反應：Tech Insider『Polymarket Puts October Fed “No Change” at 60% as Rate-Hike Bets Collapse in 24 Hours』2026-09-30（第三級，WebSearch 摘要）／10/28 cumBp 逐日數字：data/policy.json hist（第一手內部資料）"
-  },
-  {
-   "date": "2026-09-30",
-   "kind": "N",
-   "cat": "earn2",
-   "title": "MU 財報",
-   "est": false,
-   "t": "AMC",
-   "note": "日期更正：規則引擎以上次實際日 +91 天推到 9/24，美光 8/26 官方新聞稿已確認 FY26 第四季財報於 9/30（週三）美股收盤後公布、法說 14:30 山區時間（美東 16:30），差 6 天。公司自己給的第四季指引是營收約 500 億美元、非 GAAP EPS 約 31 美元，記憶體循環的位置由它定調，牽動整條 AI 供應鏈的分子端。這一天盤前還有 8 月 PCE（08:30）與 ADP（08:15），盤前分母端、盤後分子端，同一天兩端都會被打到。",
-   "src": "Micron 官方新聞稿 2026-08-26「Micron Technology to Report Fiscal Fourth Quarter Results on September 30, 2026」（investors.micron.com／GlobeNewswire，經搜尋摘要，未讀原文）"
-  },
-  {
-   "date": "2026-09-30",
-   "kind": "D",
-   "cat": "pce",
-   "title": "PCE 物價指數",
-   "est": false,
-   "t": "08:30",
-   "note": "日期確認（不是改期）：規則引擎推的是當月最後一個營業日，剛好也是 9/30，這裡只把 est 從推測改成確認。BEA 在 8/26 公布 7 月 PCE 時就載明 8 月數據於 9/30 公布，多家財經排程站一致。這是 9/16 FOMC 之後第一份核心通膨讀數，也是 12/9 會議前的第一個分母端錨點。【10-01 補記，daily routine，結果已出爐】8 月核心 PCE 年增 3.0%、月增 0.2%，均低於預期的 3.3%／0.3%；頭條 PCE 年增 3.4%，亦低於預期 3.7%。市場解讀為通膨降溫、10 月升息急迫性下降，公布當天美股期貨走高、公債殖利率一度轉負。這份意外走低與前一天（9/29）紐約聯儲 Williams 的『不急』講話（見同檔 2026-09-29 條目）前後疊加，兩天內把 10/28 會議的隱含升息機率從 09-28 的 70.8% 壓到 10-01 的 34%（data/policy.json），是本趟 priced.json 非農與 CPI 兩筆 pxd 調整的主要依據。【口徑提醒，供複盤與下次對齊】這裡引的 3.0%／3.4% 是公布當下的數字，複盤與校準用的口徑以 reviews.json 實際記錄為準，這裡不重複寫判讀。",
-   "src": "BEA 8/26 新聞稿載明的下次發布日（見同檔 2026-08-26 PCE 那筆的第一級來源）／多家財經排程站交叉驗證（第三級，搜尋摘要，未讀原文）／09-30 實際結果：CNBC 2026-09-30『Fed's preferred gauge showed core inflation at 3.0% in August, much lighter than expected』、自由財經 2026-09-30『美核心PCE年增3％低於預期 10月升息機率大減』、鉅亨網 2026-09-30（皆第三級，WebSearch 摘要，未讀 bea.gov 原文）"
-  },
   {
    "date": "2026-10-01",
    "kind": "N",
