@@ -1,6 +1,10 @@
 [
  {
   "date": "2026-11-30",
+  "text": "review：複盤 2 筆（11/24 黃仁勳回任回吐費半-7.88%、11/27 中國鎵鍺銻出口管制延長），OPEC+ 11/29部長會議因11/30美股尚未開盤無價格數據延後複盤"
+ },
+ {
+  "date": "2026-11-30",
   "text": "daily：清理 curated.json 4 筆過期（9/29 Williams 談話、OpenAI DevDay、9/30 MU 財報／PCE，皆已超過 60 天）；重查 priced.json 既有 6 筆（非農／FOMC／AVGO／CPI／Oracle／政府撥款期限），政府撥款期限 pxd 依 Kalshi 最新 43.8～44.2% 機率（較上趟 38～44% 區間更貼近 50/50）下修至 0.30；IBKR 連接器故障第 38 天（AVGO／Oracle 財報持續用類型先驗）；回報上一次 daily routine commit 其實是 11-26，11-27～11-29 連續 3 天空窗，排程有缺口。px.json 歸因檢查近三交易日 z-score 均未達門檻，無新事件；Oracle／台積電／台灣央行日期查無新變化，不更正。"
  },
  {
