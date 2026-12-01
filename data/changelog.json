@@ -1,6 +1,10 @@
 [
  {
   "date": "2026-12-01",
+  "text": "daily：重查 priced.json 既有 6 筆（IBKR 連續故障第 40 天、FOMC／CPI 路徑小幅重估、政府撥款 Kalshi 機率來源分歧 34%~44% pxd 微調至0.32），新增事件 0 筆（14/30 天窗口內無新過門檻事件，ECB／BOJ 日期核對與 weekly 既有條目一致）；px.json 三日累計 z-score 抓到 ^TWII +6.10%／GC=F +3.98% 兩筆超門檻但距收盤<24h 搜尋引擎未索引，不當成歸因缺口；優化：daily.md 補一條查 ECB/BOJ/OPEC 日期前先 grep curated.json 避免重複"
+ },
+ {
+  "date": "2026-12-01",
   "text": "review：複盤 1 筆（OPEC+ 11/29 第42屆部長級會議，上一趟因 11/30 美股未開盤而延後），判為意外小反應小、未觸發方向性反應，無事前 pxd 可檢討"
  },
  {
