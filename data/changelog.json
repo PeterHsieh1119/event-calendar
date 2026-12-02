@@ -1,5 +1,9 @@
 [
  {
+  "date": "2026-12-02",
+  "text": "daily：重查 priced.json 既有 6 筆（IBKR 連續故障第 41 天、FOMC/CPI 路徑隨殖利率上升小幅重估、政府撥款 Kalshi 機率來源分歧不變），新收錄 2 筆（MU 財報 12/17 score48 用earn2先驗、歐洲央行利率決議 12/17 score49 首次用經濟學家問卷估pxd=0.70）；px.json 反推發現 12/1 ^TNX+2.66%／CL=F+4.87% 查無對應事件，回報點名；daily.md 補記非美央行pxd估法與年份誤判案例。"
+ },
+ {
   "date": "2026-12-01",
   "text": "daily：重查 priced.json 既有 6 筆（IBKR 連續故障第 40 天、FOMC／CPI 路徑小幅重估、政府撥款 Kalshi 機率來源分歧 34%~44% pxd 微調至0.32），新增事件 0 筆（14/30 天窗口內無新過門檻事件，ECB／BOJ 日期核對與 weekly 既有條目一致）；px.json 三日累計 z-score 抓到 ^TWII +6.10%／GC=F +3.98% 兩筆超門檻但距收盤<24h 搜尋引擎未索引，不當成歸因缺口；優化：daily.md 補一條查 ECB/BOJ/OPEC 日期前先 grep curated.json 避免重複"
  },
