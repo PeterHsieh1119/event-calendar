@@ -1705,6 +1705,109 @@ catKeys.forEach((k) => {
   eq("34 跑完把真正的 regime.json 放回去（shock 回到檔案裡的值）", T.R.shock, rg.values.shock);
 }
 
+/* ── 35. 校準腳本 scripts/calibrate.js：把 weekly.md 任務三的流程固定下來 ──
+   背景：任務三那一整套（按類型分組、算平均 z、挑掉被汙染的樣本、按吸收日去重、
+   重新檢查六筆門檻、印出對不上 cat 的筆數）原本每週由執行者在臨時腳本裡重做一次，
+   所以每一週的口徑都不保證一樣，而那些規則是好幾趟踩坑換來的：
+     11-08 汙染樣本（memo 自己寫著當天反應不是這筆造成的）；
+     11-22 同一個吸收日被當成多筆獨立樣本；
+     earn* 的被解釋變數不對（ndx 是指數不是個股）；
+     headline 是用結果選樣本。
+   這一組守的是「那些規則真的在程式裡，而且沒有被放寬」。
+   把 scripts/calibrate.js 退掉，或把它的門檻／剔除規則放寬，這一整組會紅。 */
+{
+  /* 檔案不在就給一條乾淨的失敗訊息，不要讓整支測試丟 ENOENT 堆疊。 */
+  const readOr = (f) => {
+    try { return fs.readFileSync(path.join(ROOT, f), "utf8"); } catch (e) { return null; }
+  };
+  const cal = readOr("scripts/calibrate.js");
+  ok("35 scripts/calibrate.js 存在", cal !== null);
+  const calJRaw = readOr("data/calibration.json");
+  ok("35 data/calibration.json 存在（calibrate.js 跑過並 commit 了）", calJRaw !== null);
+  if (cal === null || calJRaw === null) {
+    console.log("  （35 其餘斷言跳過：缺檔）");
+  } else {
+
+  /* (1) 門檻必須是 weekly.md 寫的那兩個數字，不可以為了讓某一類過關而放寬。 */
+  ok("35 calibrate.js 的樣本門檻是 6 筆", /const MIN_N = 6;/.test(cal));
+  ok("35 calibrate.js 的偏離門檻是 30%", /const MIN_DEV = 0\.30;/.test(cal));
+
+  /* (2) 兩道剔除關卡都要在：memo 自述汙染，以及同一吸收日上有基準更高的別的事件。
+         少掉任何一關，claims 這種每週一筆的類型就會把別人的反應算成自己的。 */
+  ok("35 calibrate.js 有 memo 自述汙染的剔除規則", /const CONTAM = \[/.test(cal));
+  ok("35 calibrate.js 有同一吸收日更大事件的剔除規則",
+    /function biggerSameDay\(/.test(cal) && /contamCoDay/.test(cal));
+  ok("35 calibrate.js 按吸收日去重（同一天的同類事件併成一筆）",
+    /function dedupe\(/.test(cal) && /absorb/.test(cal));
+
+  /* (3) earn*／headline 永遠不給建議，而且理由要寫在輸出裡。 */
+  ok("35 calibrate.js 的 SKIP 蓋住 earn1／earn2／earn3／headline 四類",
+    /SKIP = \{/.test(cal) && /earn1:/.test(cal) && /earn3:/.test(cal)
+      && /headline:/.test(cal) && /SKIP\.earn2 = SKIP\.earn1;/.test(cal));
+
+  /* (4) 用 index.html 自己的 reactionMag，不是直接讀 ndx。
+         直接讀 ndx 會讓台灣端事件（twrev／cbc，review.md 明寫只填 twse 與台股 sigma）
+         整批靜默消失——不是樣本不足，是根本沒被算進去。 */
+  ok("35 calibrate.js 用 index.html 的 reactionMag 當實際變動",
+    /reactionMag:reactionMag/.test(cal) && /T\.reactionMag\(r\)/.test(cal));
+
+  /* (5) 不准自己再實作一份 CAT 或 session，否則兩份實作遲早分岔。 */
+  ok("35 calibrate.js 用 index.html 的 CAT 與 session，沒有自己再寫一份",
+    /T\.CAT\[/.test(cal) && /T\.session\(ev\)/.test(cal) && !/^const CAT = \{/m.test(cal));
+
+  /* (6) 寫出來的 data/calibration.json 要帶著判讀需要的全部欄位。 */
+  const cj = JSON.parse(calJRaw);
+  ok("35 calibration.json 有 rows／reviewsTotal／unmatchedCat／skipAlways",
+    Array.isArray(cj.rows) && isFinite(cj.reviewsTotal)
+      && isFinite(cj.unmatchedCat) && Array.isArray(cj.skipAlways),
+    Object.keys(cj).join("／"));
+  ok("35 calibration.json 的門檻跟腳本裡的常數一致",
+    cj.minN === 6 && cj.minDev === 0.30,
+    "minN=" + cj.minN + " minDev=" + cj.minDev);
+  ok("35 calibration.json 的 skipAlways 就是那四類",
+    ["earn1", "earn2", "earn3", "headline"].every((c) => cj.skipAlways.indexOf(c) >= 0),
+    cj.skipAlways.join("／"));
+
+  /* (7) 每一筆都要有理由，而且 cat 必須是合法代碼（跟 index.html 的 CAT 同一組）。
+         沒有理由的筆等於「算了但不說為什麼」，那是這支腳本存在的反面。 */
+  ok("35 calibration.json 每一筆都有 cat、B 與 reason",
+    cj.rows.every((r) => r.cat && isFinite(r.B) && typeof r.reason === "string" && r.reason.length > 0));
+  ok("35 calibration.json 的 cat 全部是 index.html CAT 裡的合法代碼",
+    cj.rows.every((r) => !!T.CAT[r.cat]),
+    cj.rows.filter((r) => !T.CAT[r.cat]).map((r) => r.cat).join("／") || "（全部合法）");
+  ok("35 calibration.json 每一筆的 B 跟 index.html 的 CAT 對得上（沒有抄一份舊的）",
+    cj.rows.every((r) => T.CAT[r.cat].B === r.B),
+    cj.rows.filter((r) => T.CAT[r.cat].B !== r.B).map((r) => r.cat).join("／") || "（全部一致）");
+
+  /* (8) SKIP 的四類永遠不可以被標成 eligible，不管樣本長到幾筆。
+         headline 這一週乾淨去重還有 8 筆、偏離 +128%，兩個門檻都過了——
+         擋住它的只有 SKIP。這一條就是在守那件事。 */
+  ok("35 SKIP 的四類在輸出裡一律不是 eligible",
+    cj.rows.filter((r) => cj.skipAlways.indexOf(r.cat) >= 0).every((r) => r.eligible === false),
+    cj.rows.filter((r) => cj.skipAlways.indexOf(r.cat) >= 0 && r.eligible)
+      .map((r) => r.cat).join("／") || "（都沒有被標成 eligible）");
+
+  /* (9) 被標成 eligible 的筆，一定要真的同時滿足兩個門檻，而且要給出建議值。
+         這一條不預設「本週沒有建議」——將來樣本長夠了它仍然要成立。 */
+  ok("35 被標成 eligible 的筆真的同時過了兩個門檻並帶建議值",
+    cj.rows.filter((r) => r.eligible).every((r) =>
+      r.nCleanDedup >= cj.minN && Math.abs(r.devClean) >= cj.minDev && isFinite(r.suggestB)));
+  ok("35 沒過門檻的筆一律沒有建議值（不會偷偷給一個數字）",
+    cj.rows.filter((r) => !r.eligible).every((r) => r.suggestB === null));
+
+  /* (10) 對不上 cat 的筆數要被記下來。weekly.md 要求每週印這個數字，
+          因為 curated.json 的 60 天清理會靜默縮小校準樣本的分母——
+          不印的話會以為某一類永遠長不到六筆，其實是長到了又被清掉。 */
+  ok("35 calibration.json 記下對不上 cat 的複盤筆數，而且不超過總筆數",
+    cj.unmatchedCat >= 0 && cj.unmatchedCat <= cj.reviewsTotal
+      && Array.isArray(cj.unmatched) && cj.unmatched.length === cj.unmatchedCat,
+    cj.unmatchedCat + "／" + cj.reviewsTotal);
+  ok("35 配到的筆數加上對不上與解析不出來的，不超過複盤總筆數",
+    cj.matched + cj.unmatchedCat + cj.unparsable <= cj.reviewsTotal,
+    cj.matched + "+" + cj.unmatchedCat + "+" + cj.unparsable + " vs " + cj.reviewsTotal);
+  }
+}
+
 /* ── 報告 ── */
 console.log("");
 if (fails.length) {
