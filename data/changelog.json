@@ -1,5 +1,9 @@
 [
  {
+  "date": "2026-12-07",
+  "text": "review：複盤 2 筆（11/30 MSCI台股權重調整尾盤再平衡、12/4 非農就業）。MSCI quad：twse+4.61%（史上第4大收盤漲點），但判為quad機制本身意外小反應小（已被定價，pxd類型先驗0.75驗證準確），真正驅動是外資期貨空單回補＋美股AI外溢供應鏈＋選後情緒三者疊加，且台幣當天幾乎沒動與台股大漲背離，不支持『外資真正翻轉』的解讀。非農：act−6k遠低於共識+86k~+92k，失業率降至4.0%但因參與率降至61.8%非真好轉；12/9 FOMC路徑幾乎沒動（−0.78bp）、QQQ−2.64%／SOX−6.40%／10Y−5.4bp股債同跌，判為regime shock=−1成長恐慌的乾淨驗證（呼應weekly 12/6判讀），pxd 0.42估得準；但發現重要歸因缺口並回報：SOX −6.40%裡至少有一部分應歸給同日兩個未入curated.json的獨立AI／晶片端消息（輝達10-Q延遲申報、OpenAI營收缺口報導拖累AMD/Intel/Micron等），建議daily/weekly補這兩筆headline。兩筆事前皆無cons字段可核對（priced.json原始留空），本次依WebSearch查到的時間戳共識落筆並於memo註明。"
+ },
+ {
   "date": "2026-12-06",
   "text": "daily：清理 curated.json 3 筆過期（10/5 ISM、10/5 台股headline、10/6 S&P500 Twilio），新增 JOLTS 職缺日期更正（規則引擎誤推12/8，BLS官方11月期實際1/5，見daily.md優化記錄）；priced.json 移除已過期非農就業，修復 Oracle 財報 date 欄位與 curated.json 脫鉤（12/10→12/14，超過±3天容許已接不到pxd，這幾天網站上已退回類型先驗）並補發現說明，新增 Adobe／Costco 財報（score皆48，em/emBase因IBKR連續故障45天留空，pxd用earn2先驗0.50，Costco補上cons=5.03/metrics）；重查既有7筆（AVGO/FOMC/CPI/政府撥款/MU/ECB/BOJ）pxd皆不變，確認daily自12/3起連三天沒有commit（12/4、12/5、12/6，weekly 12/6已點名）今天起恢復；px.json近3個交易日z-score無缺口（12/4大跌已掛NFP事件，SOX−6.40%最大但z僅−1.05）；IBKR連接器(whats_new正常、search_contracts/get_account_summary持續-32400)確認連續故障第45天。"
  },
