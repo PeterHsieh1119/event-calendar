@@ -1,6 +1,10 @@
 [
  {
   "date": "2026-12-07",
+  "text": "daily：清理 curated.json 2 筆過期（10/8 FT報導OpenAI營收、10/8 台積電月營收更正，皆61天）；補 12-07 review 明確要求的 2 筆歸因缺口 headline（12/4 輝達延後申報10-Q揭露內控缺失、12/4 WSJ報導OpenAI年化營收約500億美元較Q4目標低20%拖累AMD/Intel/Micron/三星/SK海力士，皆WebSearch交叉確認）；priced.json 10 筆全部重查（AVGO/FOMC/CPI/Oracle/政府撥款/MU/ECB/BOJ/Adobe/Costco，pxd 皆不變）——IBKR連接器連續故障第46天，AVGO／Adobe 明天(12/9)即公布，em/emBase確定補不回來；FOMC確認12/8-9兩日會期、今天正值禁言期；政府撥款Kalshi機率分歧擴大至24%~44.2%；node harness複核14天窗口無新事件過45分門檻。發現並記錄工程缺口：`mergeRemote`的±10天更正窗口接不住JOLTS規則引擎誤推(12/8)與官方日期(2027-01-05)相差28天的更正，導致12/8這天日曆上仍有一筆不存在的「鬼事件」JOLTS職缺（score 30，不過門檻但會顯示），已寫入daily.md優化記錄與backlog.md（需改index.html，留給週日）；px.json近3個交易日z-score與絕對幅度雙篩法均無新缺口（12/4 SOX z-1.05、12/7台股z-0.96，皆已有事件掛著）；五項檢查：兩道閘門動手前已過、複盤未停擺（12-07）、Actions正常（generated 12-07T02:58、px/policy/betas/events一致）、線上版本比對因peterhsieh1119.github.io網域不在允許清單跳過。"
+ },
+ {
+  "date": "2026-12-07",
   "text": "review：複盤 2 筆（11/30 MSCI台股權重調整尾盤再平衡、12/4 非農就業）。MSCI quad：twse+4.61%（史上第4大收盤漲點），但判為quad機制本身意外小反應小（已被定價，pxd類型先驗0.75驗證準確），真正驅動是外資期貨空單回補＋美股AI外溢供應鏈＋選後情緒三者疊加，且台幣當天幾乎沒動與台股大漲背離，不支持『外資真正翻轉』的解讀。非農：act−6k遠低於共識+86k~+92k，失業率降至4.0%但因參與率降至61.8%非真好轉；12/9 FOMC路徑幾乎沒動（−0.78bp）、QQQ−2.64%／SOX−6.40%／10Y−5.4bp股債同跌，判為regime shock=−1成長恐慌的乾淨驗證（呼應weekly 12/6判讀），pxd 0.42估得準；但發現重要歸因缺口並回報：SOX −6.40%裡至少有一部分應歸給同日兩個未入curated.json的獨立AI／晶片端消息（輝達10-Q延遲申報、OpenAI營收缺口報導拖累AMD/Intel/Micron等），建議daily/weekly補這兩筆headline。兩筆事前皆無cons字段可核對（priced.json原始留空），本次依WebSearch查到的時間戳共識落筆並於memo註明。"
  },
  {
