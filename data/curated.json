@@ -516,10 +516,10 @@
    "kind": "N",
    "cat": "earn2",
    "t": "AMC",
-   "est": true,
+   "est": false,
    "title": "Oracle 財報",
-   "note": "日期更正：規則引擎用 `WATCH` 的 anchor（2026-09-10，上一場已開過的法說）＋91 天推到 **12/10（四）**，但 Oracle 在 9/10 的 Q1 法說上自己講的下一次公布日是 **12/14（一）**，晚 4 天，落在更正層 ±10 天的窗口內，所以用同名條目覆蓋。\n\n【為什麼 est 仍然留 true，而不是跟 AVGO／MU 那兩筆一樣改成確認】Oracle 的慣例是在公布日前約 8 天發一篇專門的『Sets the Date』新聞稿（Q1 FY2027 那次是 9/2 公告 9/10；FY2026 Q2 那次是 2025-12-02 公告 2025-12-10）。查到的來源明確寫著**截至 11/27 Oracle 投資人關係頁上還沒有這一季的日期公告**，12/14 這個日期的唯一出處是 9/10 法說逐字稿裡的一句話，不是正式排程公告。依慣例推算，正式公告大約落在 12/4–12/6，也就是這一趟執行的當下前後——本趟查詢沒有命中那篇公告，所以日期改了、但 `est` 不動。**下一趟（每日或下週）要再查一次 investor.oracle.com 有沒有『Sets the Date for its Second Quarter Fiscal Year 2027』那篇，查到就把 est 改成 false。**\n\n【為什麼這筆更正重要，不只是差 4 天】12/10 原本是本月第二擁擠的一天（CPI 08:30 score 92、台積電月營收、初領失業金，本趟又補進 Costco 盤後）。把 Oracle 從 12/10 移到 12/14 之後，12/10 盤後少了一檔權值財報，而 12/14（一）本來是一整週裡完全空白的一天——這筆事件從『被 CPI 蓋住、事後拆不開』變成『當天唯一的事件，反應可以乾淨歸因』。日期錯 4 天在這裡改變的不是權重，是**這筆事件事後到底可不可以複盤**。\n\n【不寫進數值欄位】9/10 公司給的 Q2 guidance（營收年增 30%–34%、non-GAAP EPS 1.85–1.93 美元）是 guidance 不是當期共識，依 `_shared.md` 六之一第 8 點不抄進結構化欄位。\n\n【為什麼不是去改 anchor】同 MU 那一筆的理由（本檔 2026-12-17）：anchor 必須釘在最後一場已經開過的法說（2026-09-10），12/14 是未來場次，釘上去會讓整條 anchor+91k 網格位移、並把未確認的日期標成基準。",
-   "src": "Oracle FY2027 Q1 法說逐字稿（2026-09-10，公司管理層口頭給出下一次公布日 12/14），經 ifyouspent『Oracle earnings: what to watch, December 2026』轉述並明確標為 expected 而非 confirmed、同時指出截至 11/27 Oracle IR 頁無公告（第三級，WebSearch 摘要，未讀原文）／investorsignals ORCL 頁同列 12/14 盤後，並自註部分日曆仍顯示推算的 12/9（第三級）。**衝突註記**（依 `_shared.md` 第五節）：第三方日曆另有 12/9 與 12/10 兩種推算值，皆無出處；12/14 是唯一能追到公司自己說法的日期，故採用，但因缺正式排程公告而保留 est:true。Oracle 公告慣例的時間差由 investor.oracle.com 兩篇既有『Sets the Date』新聞稿標題日期推得（第一級標題，WebSearch 摘要）。"
+   "note": "【當日校正，est 改為確認】前幾趟留的待辦（『下一趟要再查 investor.oracle.com 有沒有 Sets the Date 那篇，查到就把 est 改成 false』）本趟查到了：Oracle 於 2026-12-07 正式發出『Oracle Sets the Date for its Second Quarter Fiscal Year 2027 Earnings Announcement』新聞稿，確認 **12/14（一）美股收盤後**公布，法說電話中部時間 16:00（＝美東 17:00）。日期本身跟既有條目一致（9/10 法說逐字稿推算的 12/14 被證實無誤），只動 `est`，不是日期更正。",
+   "src": "Oracle 官方新聞稿『Oracle Sets the Date for its Second Quarter Fiscal Year 2027 Earnings Announcement』2026-12-07（investor.oracle.com，第一級，WebSearch 摘要讀到新聞稿內容，原文未直接讀取），經 finviz 轉載頁交叉確認（第三級）"
   },
   {
    "date": "2026-12-15",

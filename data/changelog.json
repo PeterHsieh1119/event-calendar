@@ -1,5 +1,9 @@
 [
  {
+  "date": "2026-12-09",
+  "text": "intraday：日期核對通過（FOMC 12/9 14:00、CPI 12/10 08:30、AVGO／Adobe 12/9 AMC、Costco 12/10 AMC、政府撥款 12/11 皆經 WebSearch 官方來源確認，日期與時間不變）；Oracle 財報 12/14 AMC 的 est 由 true 改為 false（Oracle 官方 12/7 發出 Sets the Date 新聞稿確認此日期，解掉上一趟留的待辦）。priced.json 未動：policy.json 仍是會前快照（generated 12/9 01:22 ET，早於 14:00 決議），IBKR 連接器仍故障（search_contracts 回 -32400），無新資訊可更新 pxd／em。"
+ },
+ {
   "date": "2026-12-08",
   "text": "daily：priced.json 12 筆（10 筆重查 pxd 不變＋新收錄 2 筆：11月核心PCE 12/23 pxd=0.35、Q3GDP終值 12/23 pxd=0.72，窗口14天往前推到12/23首次納入）。今日重大發現：IBKR連接器連續故障達47天（10/24起算），AVGO／Adobe今天(12/9)盤後公布財報，連接器仍未恢復，em/emBase確定永久補不回來（機會窗已關閉，不是「還有機會」）；FOMC決議(12/9美東14:00)與CPI(12/10)均在倒數中，policy.json路徑無新方向性訊號；政府撥款期限(12/11)Kalshi機率來源持續分歧(24~44%)，同一篇未來日期(12/11)的15.7%舊結果第三天重複出現，已排除；ECB/BOJ升息預期不變。px.json歸因檢查：12/4(Nvidia 10-Q延遲/OpenAI營收報導)後，台股12/7續跌5.07%(絕對幅度篩超過1年前5%門檻但z僅-1.31)，查證為同一波AI選股動能延續+AVGO財報前de-risking，非獨立新事件，未另立headline。五項檢查全綠：Actions正常(generated 12/8一致)、複盤未停擺(12/4)、警告31條皆為既有reviews.json舊紀錄、線上版本比對仍因網域受限跳過。優化：daily.md記錄「同一篇未來日期的不可信來源連續第3天重複出現」可直接比對URL跳過重新判斷，不用每次重新推理。"
  },
