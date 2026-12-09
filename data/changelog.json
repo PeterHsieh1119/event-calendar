@@ -1,6 +1,10 @@
 [
  {
   "date": "2026-12-09",
+  "text": "daily：priced.json 9 筆（移除 3 筆已過期 AVGO／FOMC決議／Adobe，重查剩餘 9 筆 pxd 皆不變）；新增事件 0 筆（node harness 複核 14/30 天窗口無新過 45 分門檻事件，FOMC 會議紀要 12/30 與 ISM 1/4 的推算日期 WebSearch 核對與官方排程一致不用更正）。重大進展：Oracle 財報日期已在昨天 intraday 確認 est:false，今天不重複查；IBKR 連接器連續故障達 48 天（10/24 起算），AVGO／FOMC／Adobe 三筆已隨日期過去移除出 priced.json（後續結果複盤交給 review routine）；政府撥款期限（12/11）距到期剩 1 天，Kalshi 機率來源分歧（24~44%）持續不變；ECB／BOJ 升息預期查到新一批來源（Bank of France Moulin、Commerzbank、BOJ 贏過高市內閣第一輪角力）方向不變。CPI／PCE 的 policy.json cumBp 參考值提醒：今天抓到的 hist 仍是 FOMC 決議前的會前快照（Actions 執行於 UTC 06:22，決議在 UTC 19:00），不能當成會後已消化的依據。px.json 近 3 個交易日歸因：12/7 台股 −5.07% 已在 12-08 那趟查證歸因（AI 選股動能延續＋AVGO 財報前 de-risking），今天沒有新的超門檻變動。Q3 GDP 終值今天重算 score=44（略低於 45 門檻），非 weekly 特例、屬邊界正常波動，暫先保留於 priced.json，留一句記錄供下一趟參考。五項檢查全綠：Actions 正常（generated 12/9 06:22 一致）、複盤未停擺（generated 12/8）、警告 31 條皆既有 reviews.json 舊紀錄、線上版本比對因網域 peterhsieh1119.github.io 不在允許清單內跳過。優化：daily.md 補一條「容器啟動時 git 可能是 detached HEAD、本地 main 落後 origin/main」，第零步最前面固定先 fetch＋checkout＋reset 到 origin/main，再開始動資料檔。"
+ },
+ {
+  "date": "2026-12-09",
   "text": "intraday：日期核對通過（FOMC 12/9 14:00、CPI 12/10 08:30、AVGO／Adobe 12/9 AMC、Costco 12/10 AMC、政府撥款 12/11 皆經 WebSearch 官方來源確認，日期與時間不變）；Oracle 財報 12/14 AMC 的 est 由 true 改為 false（Oracle 官方 12/7 發出 Sets the Date 新聞稿確認此日期，解掉上一趟留的待辦）。priced.json 未動：policy.json 仍是會前快照（generated 12/9 01:22 ET，早於 14:00 決議），IBKR 連接器仍故障（search_contracts 回 -32400），無新資訊可更新 pxd／em。"
  },
  {

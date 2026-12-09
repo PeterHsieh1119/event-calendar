@@ -12,6 +12,8 @@
 
 ## 第零步 · 閘門與自我修復
 
+**2026-12-10 這一趟撞到：容器啟動時 `git` 有時停在 detached HEAD，不是 `main` 分支本身，而且本地 `main` 的 ref 是舊的（沒有自動 fetch）。** 這一趟 `git status` 顯示 `HEAD detached from refs/heads/main`，`git rev-parse HEAD main origin/main` 三個值完全不同——HEAD 領先本地 `main` 兩個 commit（上一趟 intraday 推上去的），而本地 `main` 落後 `origin/main`（沒 fetch 過，不知道已經更新）。直接在 detached HEAD 上 commit 會讓新 commit 掛在一個沒有分支指向的地方，`git push` 時可能找不到要推去哪，或者推去一個過期的 `main`。**做法固定成第零步最前面的動作，跑在閘門之前：`git fetch origin main && git checkout main && git reset --hard origin/main`（這是把本地 `main` 同步到遠端最新狀態，不是丟棄自己的工作——這一步要在讀資料檔、動任何東西之前做，此時工作目錄必然是乾淨的），確認 `git branch --show-current`印出 `main`，再開始動資料檔。**
+
 跑 `python scripts/validate_data.py && node scripts/smoke_test.js`。
 在你動任何東西之前就失敗的話，照 `_shared.md` 第八節處理（找出並 revert）。
 
