@@ -1,18 +1,8 @@
 {
- "generated": "2026-12-09T06:22:17+00:00",
+ "generated": "2026-12-10T10:07:17+00:00",
  "source": "官方排程（未設 FMP_API_KEY）",
- "count": 10,
+ "count": 9,
  "events": [
-  {
-   "date": "2026-12-09",
-   "kind": "D",
-   "cat": "fomc_sep",
-   "title": "FOMC 決議＋點陣圖",
-   "est": false,
-   "src": "federalreserve.gov",
-   "note": "除利率外更新經濟預測與點陣圖，是重新定價整條殖利率曲線的場合。",
-   "t": "14:00"
-  },
   {
    "date": "2026-12-10",
    "kind": "D",
