@@ -1,6 +1,10 @@
 [
  {
   "date": "2026-12-10",
+  "text": "daily：容器啟動時卡在 detached HEAD（本地 main 落後 origin/main），先 fetch+reset 同步後才開始；更新定價 6 筆（移除 Costco〔12/10 已公布過去〕與 Q3 GDP 終值〔score 連續兩天 46→44→43 低於45分門檻，按 12-09 立的停損點移出範圍〕，其餘 6 筆重查：政府撥款期限/Oracle/MU/ECB/BOJ/PCE，IBKR 連接器連續第 49 天故障、pxd 皆不變）；新增事件 0 筆（第二步 30 天掃描：關稅/出口管制/台灣端排程/est:true 巨觀數據皆無新變動）；修正 0 筆；curated.json 清理掃過（cat/t格式/60天過期/重複皆無問題）；近三個交易日七標的逐日變動皆未過 1.5 倍 sigma20 門檻，無歸因缺口；五項檢查：1-2綠、3（generated 批次 12-10T10:07 UTC，px.json 七標的日期小幅不同步屬正常drift，policy.json hist 已推進到12-10）、4複盤最新12-09僅2天、5 WebFetch 連 peterhsieh1119.github.io 仍 ENOTFOUND 照例跳過；優化：daily.md 補一條 score 門檻邊緣容忍期的明確停損規則（邊界誤差最多容忍一天，隔天仍低於且呈下滑趨勢就移出範圍）。"
+ },
+ {
+  "date": "2026-12-10",
   "text": "intraday：CPI（08:30 ET）公布時間已過，從 priced.json 移除過期 pxd 估計；日期核對（今天起未來三個交易日：CPI/Costco/政府撥款期限/Oracle/PPI）皆與第一級來源對得上，無更正；今天無可辨識的突發headline事件；Costco選擇權鏈因IBKR連接器連續第49天故障仍無法補，pxd維持類型先驗不變（未改動）。"
  },
  {
