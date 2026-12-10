@@ -1,5 +1,9 @@
 [
  {
+  "date": "2026-12-10",
+  "text": "review：複盤 1 筆（12/9 FOMC決議＋點陣圖，12-0一致升息1碼至4.00%-4.25%，決策維度完全被定價，SPY自算反應僅+0.05%；但點陣圖鷹派上修2027中位數4.1%→4.6%後，10年期美債殖利率〔FMP treasury-rates〕反而跌9bp、2-30年期同步走低，方向背離已寫入memo並留言給weekly檢視regime.json。policy.json的hist尚未更新到決議當天，政策路徑無法引用，誠實記為資料缺口）。AVGO與Adobe財報（12/9 AMC）已出實際數字但absorption交易日〔12/10美股盤〕尚未收盤，留給下一趟複盤。pxd事後檢討：0.72的blend結果表面估得準，但是兩個維度方向互相抵消的算術結果，非真正預判到指引面會被市場打折。"
+ },
+ {
   "date": "2026-12-09",
   "text": "daily：priced.json 9 筆（移除 3 筆已過期 AVGO／FOMC決議／Adobe，重查剩餘 9 筆 pxd 皆不變）；新增事件 0 筆（node harness 複核 14/30 天窗口無新過 45 分門檻事件，FOMC 會議紀要 12/30 與 ISM 1/4 的推算日期 WebSearch 核對與官方排程一致不用更正）。重大進展：Oracle 財報日期已在昨天 intraday 確認 est:false，今天不重複查；IBKR 連接器連續故障達 48 天（10/24 起算），AVGO／FOMC／Adobe 三筆已隨日期過去移除出 priced.json（後續結果複盤交給 review routine）；政府撥款期限（12/11）距到期剩 1 天，Kalshi 機率來源分歧（24~44%）持續不變；ECB／BOJ 升息預期查到新一批來源（Bank of France Moulin、Commerzbank、BOJ 贏過高市內閣第一輪角力）方向不變。CPI／PCE 的 policy.json cumBp 參考值提醒：今天抓到的 hist 仍是 FOMC 決議前的會前快照（Actions 執行於 UTC 06:22，決議在 UTC 19:00），不能當成會後已消化的依據。px.json 近 3 個交易日歸因：12/7 台股 −5.07% 已在 12-08 那趟查證歸因（AI 選股動能延續＋AVGO 財報前 de-risking），今天沒有新的超門檻變動。Q3 GDP 終值今天重算 score=44（略低於 45 門檻），非 weekly 特例、屬邊界正常波動，暫先保留於 priced.json，留一句記錄供下一趟參考。五項檢查全綠：Actions 正常（generated 12/9 06:22 一致）、複盤未停擺（generated 12/8）、警告 31 條皆既有 reviews.json 舊紀錄、線上版本比對因網域 peterhsieh1119.github.io 不在允許清單內跳過。優化：daily.md 補一條「容器啟動時 git 可能是 detached HEAD、本地 main 落後 origin/main」，第零步最前面固定先 fetch＋checkout＋reset 到 origin/main，再開始動資料檔。"
  },
