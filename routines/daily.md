@@ -122,6 +122,8 @@ est=true 但 `spc` 不同）數字對不上，多花了一輪才發現是查詢�
 
 **同一趟還撞到：抄 `scripts/smoke_test.js` 的 `EXPORT` 字串時，`applyRegime` 並不在清單裡**（它在 index.html 裡是用 `applyRegime(j)` 直接呼叫，`smoke_test.js` 自己沒有測試這個函式，所以沒有匯出它）。照抄整段會在呼叫 `T.applyRegime(regime)` 時得到 `TypeError: T.applyRegime is not a function`。自己寫 harness 時要把 `applyRegime:applyRegime` 手動加進 `EXPORT` 字串最後一個 `};` 之前，不能假設 `smoke_test.js` 已經匯出了這支任務需要的每一個函式——那支檔案匯出的是『測試斷言用得到的』，不是『這份任務算分數用得到的』，兩份清單不保證重疊。
 
+**2026-12-14 更新：上面這條已經過期。** 今天重新照抄 `scripts/smoke_test.js` 目前的 `EXPORT` 字串時，`applyRegime:applyRegime` 已經在清單裡（第 34 組測試加進去的，見本檔案第 123 行附近程式碼區塊），不用再手動補。這條只是提醒：**每次抄 `EXPORT` 字串之前，先重新讀一次 `scripts/smoke_test.js` 目前的版本，不要憑這份 routine 裡某一次的舊記錄假設某個函式還沒被匯出**——那份清單會隨著別的任務（通常是週日那趟）新增測試而變動，舊的『缺某個函式』記錄可能已經被補上，底下原則（不假設兩份清單重疊）還成立，但『目前缺哪一個』這件事本身要每次重新核對，不能照抄這份文件裡任何一次的清單。
+
 **2026-11-17 這一趟撞到：`priced.json` 的 `basis` 裡，NVDA 財報從 11-03 收錄進窗口以來，連續 10 趟以上
 每天都重新 `WebSearch` 一次『官方日期是不是還是 11/17』，但 `curated.json` 裡這一筆的 `est` 早就是
 `false`（已確認，第一級來源），日期根本沒有理由每天變。重查的意義是抓「規則引擎推算日跟官方不同」，

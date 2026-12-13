@@ -1,36 +1,6 @@
 {
- "generated": "2026-12-13T13:27:25Z",
+ "generated": "2026-12-13T23:07:16Z",
  "items": [
-  {
-   "date": "2026-10-13",
-   "kind": "N",
-   "cat": "earn1",
-   "t": "BMO",
-   "est": false,
-   "title": "JPM 財報（Q3，美國大型銀行財報季開場）",
-   "note": "【怎麼進來的】每週前瞻掃描（任務一）；日曆上原本 10 月只有 MU／ASML／台積電／INTC 四筆財報，整個 Q3 財報季的開場是空的。【事件】JPMorganChase 第三季財報，10/13（週二）約 07:00 ET 發布、08:30 ET 法說會——公司 IR 新聞稿明確排定，屬已確認。同日 Goldman Sachs 亦排定盤前公布（但這一筆只有第三級來源說是 confirmed，所以不另立條目，寫在這裡備查）。【為什麼記一筆銀行財報】不是為了 JPM 自己，而是因為它是每一季財報季的第一個實測點：信用成本、淨利差、以及對消費者與企業放款的展望，是「盈餘預估要往上還是往下修」的第一份硬資料，會重設整季分子端的基準。【cat 為什麼是 earn1】JPM 不在那斯達克 100 裡，對 QQQ 沒有權重貢獻，用 earn2 的 conc 權重會高估；earn1（B=26）對得上它的實際傳導路徑。【怎麼讀，也是它的限制】這一類事件對 QQQ 的單日作用通常很小，真正的資訊在它替整季財報季定的調子——不要期待當天的指數會動，要看的是隨後兩週盈餘修正的方向。",
-   "src": "JPMorganChase『JPMorganChase to Host Third-Quarter 2026 Earnings Call』（jpmorganchaseco.gcs-web.com 為第一級，該網域連不出去，經 finance.yahoo.com 與 stocktitan.net『JPMorganChase Sets Oct. 13 Q3 2026 Earnings Call』兩方轉述交叉一致：10/13、約 07:00 ET 發布、08:30 ET 法說；第三級，WebSearch 摘要，未讀原文）／Goldman Sachs 同日盤前：TipRanks 標為 Confirmed、investmenthouse.com 2026-09-15（皆第三級，僅備查，未另立條目）"
-  },
-  {
-   "date": "2026-10-13",
-   "kind": "R",
-   "cat": "headline",
-   "t": "BMO",
-   "est": false,
-   "title": "全球記憶體／AI晶片股重挫：中國CXMT技術進展＋AI資本支出疑慮",
-   "note": "【怎麼進來的】當日校正第一步之二，盤中出現沒有排程、但在真實報價上可辨識的大變動：IBKR 即時報價顯示 ASML（AEB，EUR）從 10/12 收盤 1575.80 跌到盤中（2026-10-13 13:31 UTC／美東 09:31）約 1527.60，單日 −3.06%；同一時段 TSM 現貨僅 442.11，較 10/12 收盤 444.62 微跌約 −0.56%，兩者明顯背離，代表這一波主要是記憶體／晶片設備族群的事，不是台積電法說前的訊號。【查到的內容】WebSearch 查到多篇 2026-10-13 當天報導（Forbes、Seeking Alpha、Investing.com 經 KuCoin 轉述）交叉一致：中國記憶體廠 ChangXin Memory Technologies（CXMT）傳出技術進展，疊加一名半導體業高層警告 AI 投資人『像在賭場一樣』、以及利率走升對 AI 資本支出可持續性的疑慮，亞股率先重挫——南韓 SK Hynix 約 −10%、Samsung 約 −7%，KOSPI 單日跌逾 5～6%（兩篇來源數字略有出入），日本 Kioxia 約 −13%；美股盤前 Micron −2.3%、Marvell／SanDisk 跌逾 2%，Nvidia／AMD同步走弱。歐股這端 ASML／ASMI／BESI 同屬半導體設備／記憶體供應鏈，本檔用 IBKR 即時報價確認ASML 盤中 −3.06%（第一手）。【為什麼 cat 選 headline、kind 選 R】沒有對應的排程事件，CXMT技術進展與『AI資本支出可持續性』疑慮改變的是市場對整個記憶體／AI晶片板塊的風險溢酬，不是單一公司的現金流指引，kind 標 R。【老實說清楚】目前查到的都是美股開盤前後的即時報導，還沒有收盤後的完整總結，南韓跌幅在不同來源間（5% vs 6%+）不完全一致；ASML 的 −3.06% 是本檔自己用IBKR 即時報價算出來的，相對可靠。這一筆主要是記下『今天有一個新的、沒有排程的板塊性風險事件'，不代表對 10/14 ASML 或 10/15 台積電財報本身的定價，兩者的 pxd／em 另外在本檔處理。【10/15 補記，每日 routine】TSM 現貨本身在 10/13 當天只跌 −0.56%（如上），但隔一個交易日 10/14 單日重挫 −3.40%（445.12→430.00，IBKR 收盤自算），比 10/13 當天受到的衝擊大得多——看起來是記憶體／AI 晶片重挫的情緒延遲傳到 TSM，不是台積電自己另有新消息。這一趟用 WebSearch 查了「TSMC 10/14 下跌」「semiconductor selloff October 14 2026」等多個查詢，查不到任何 10/14 當天的具體觸發事件或新聞，只查到舊年份或其他月份的類似標題，找不到對應的新事件，老實記下查不到，不要硬掰。優先懷疑是部位／風險偏好的延續（見 _shared.md 一之三正回饋），不是漏掉了一件新聞；法說前一天現貨大跌，priced.json 的 pxd 已經把這個背景納入考量（見同日 priced.json 條目）。",
-   "src": "Forbes『AI Chip Stocks Slide Amid China's Advances And CEO's Casino Warnings』forbes.com/sites/siladityaray/2026/10/13（第三級，WebSearch 摘要，未讀原文）／Seeking Alpha『Chip selloff deepens amid AI trade fears, rising Chinese competition』2026-10-13（第三級，WebSearch 摘要）／Investing.com 報導經 KuCoin『Chip stocks face sharp sell-off as AI trade sentiment shifts』轉述，Micron −2.3%、Marvell／SanDisk 跌逾 2%（第三級，WebSearch 摘要，未讀原文）／ASML −3.06%：IBKR 2026-10-13 13:31 UTC 即時報價（第一手內部資料，FTA 交易所 EUR 計價）／TSM −0.56%：IBKR 2026-10-13 13:55 UTC 即時報價（第一手內部資料，NYSE USD 計價）"
-  },
-  {
-   "date": "2026-10-14",
-   "kind": "N",
-   "cat": "earn2",
-   "t": "BMO",
-   "est": false,
-   "title": "ASML 財報",
-   "note": "**t 更正：規則引擎預設 earn2 是 AMC（美股收盤後），但 ASML 是荷蘭公司，財報固定在歐洲時段公布，落在美股開盤前，用 AMC 會把吸收日算錯一個交易日。** 日期 10/14 本身跟規則引擎的推算一致，不用改。查了 ASML 上一季（Q2 2026，7/15）的節奏當對照：新聞稿發布時間點換算約為美東 05:00（歐洲上午稍晚），法說會 09:00 美東（15:00 CET）——法說會本身都排在美股 09:30 開盤之前，新聞稿更早，兩段都落在 BMO。這次 Q3（10/14）沿用同一個發布節奏，故 t 改填 BMO。",
-   "src": "ASML 官方新聞稿與法說會時程（asml.com，第一級，該網域連不出去）／Q2 2026 節奏交叉驗證：Yahoo Finance『ASML reports €9.3 billion...』（網址時間戳顯示發布於美東 05:00）、ASML 投資人關係頁法說會時間 09:00 ET／15:00 CET（第三級，WebSearch 摘要）／Q3 日期本身：Investing.com、MarketChameleon 皆給 10/14 盤前（第三級，WebSearch 摘要，未讀官方原文）"
-  },
   {
    "date": "2026-10-15",
    "kind": "D",
@@ -720,6 +690,16 @@
    "t": "TPE:10:00",
    "note": "**檔期異動，這一屆提前到 8 月。** SEMI 在 2026 年這一屆結束後對外宣布，2027 年的 SEMICON Taiwan 移到 8/18–8/20，比慣例的 9 月早了約三週，地點仍是台北南港展覽館；理由是 AI 把攤位、論壇與周邊活動的需求撐爆，2027 的攤位規劃提前一年啟動、6 月就開始預選，歐美廠商還在加碼要空間。2026 這一屆的規模：逾 13 萬人次、來自 65 國、1,300 多家展商、4,300 個攤位，展商數與攤位數都創紀錄。【對日曆的意義】台系供應鏈的年度題材窗口從 9 月往前挪到 8 月：往後跟 8 月下旬的 Jackson Hole 與財報季尾聲重疊，跟 9 月的 FOMC 錯開，所以「9 月上旬有半導體展」這個推法從 2027 起就不能再用。【歸因基準】2026 那一屆展期三天台股合計 −0.85%（見同檔 2026-09-02 那筆的自算數字），展會不是指數級的單日事件；2027 這一筆一樣用這個基準看待，真正要看的是展中釋出的先進封裝與 CoWoS 產能訊息落到哪幾家個股。cat 取 product 的理由同 2026 那筆。",
    "src": "SEMI 宣布 2027 年展期提前至 8 月，經 Focus Taiwan（中央社英文版）2026-09-08、Taipei Times 2026-09-08 報導（第三級，搜尋摘要——focustaiwan.tw 與 semicontaiwan.org 都被 egress proxy 擋下，未讀原文）／2026 屆規模數字同上兩則報導"
+  },
+  {
+   "date": "2026-12-11",
+   "kind": "R",
+   "cat": "headline",
+   "t": "BMO",
+   "est": false,
+   "title": "以色列尼坦雅胡遭國會罷黜＋美眾院限制對伊朗開戰權：原油地緣風險溢酬崩落（WTI 單日 −5.75%）",
+   "note": "【怎麼進來的】每日第二步從 px.json 反推歸因缺口（_shared.md 一之四）。CL=F 12/11 自算 −5.75%（81.91→77.20），是七個標的裡當天絕對值最大的單日變動，z 分數 −2.65（sigma20=2.17），過去一年同標的絕對變動的第 91.2 百分位，明顯異常；但當天日曆上完全沒有排程事件可以掛。【查到的事件，兩件疊在同一個 48 小時窗口】(1) 美眾議院 12/10（四）以 213:208（4 名共和黨跨黨派）通過第四次『伊朗戰爭權力』決議案，要求除非國會另外授權、否則終止美軍對伊朗的軍事行動（Al Jazeera／justthenews／CBS News 等多篇交叉確認，象徵性決議，不設撤軍期限也不削減戰爭經費，但被多篇市場報導視為戰爭升級風險降溫的訊號）；(2) 以色列國會以倒閣／連署方式將尼坦雅胡罷黜，由前參謀總長 Gadi Eisenkot 接任總理（indailysa.com.au／CBS12／okcfox 等多篇轉載一致確認，各篇對投票確切時間點敘述不一，有寫週四、也有寫週日晚間，無法進一步鎖定到小時，但事件本身與結果一致）。兩件事都在市場讀法裡被歸為『自 3 月以來支撐油價的部分地緣風險溢酬』的拆除——尼坦雅胡路線偏鷹派、Eisenkot 被多篇報導形容為傾向較溫和的對外政策，疊加國會本身對伊朗戰事降溫，市場解讀為中東衝突升級的機率下降。【數字佐證】中文財經媒體（eastmoney／mrjjxw 轉載）同步報導 WTI 當日跌 6.29% 收 76.76 美元、布蘭特跌 6.3% 收 84.50 美元，方向與跌幅跟 px.json 自算的 −5.75% 一致（口徑差異可能是結算價 vs 盤中報價）；同一批報導也提到 IEA 當天上修對 2027 年全球供給過剩的評估，供給面的利空同時疊加，不是單一地緣因素獨力解釋全部跌幅，note 裡誠實記兩種驅動力。【沒有跟著動的那一邊，資訊量很大】黃金（GC=F −0.06%）與美元指數（DX-Y.NYB −0.15%）同一天幾乎沒動，QQQ 反而 +1.26%、費半 +4.24%（當天美股從 12/10 的重挫反彈），代表這不是一次廣泛的避險／風險性資產同向賣壓，是**單獨鎖定石油這個資產的地緣風險溢酬被拆掉**，跟同一週 12/10 那筆 AI 融資疑慮的風險性資產全面性賣壓是不同機制，兩者剛好同一個 48 小時窗口但驅動完全不同資產類別。【分類】改變的是對沖中東衝突的風險溢酬定價，不是任何現金流或折現率假設，kind 標 R；沒有排程、依定義先驗 pxd 給 0.15。",
+   "src": "Al Jazeera『US House votes again to end war on Iran, with support of four Republicans』2026-12-11、justthenews／CBS News 同步報導眾院 213:208 通過決議（第三級，WebSearch 摘要）／indailysa.com.au『Netanyahu ousted as prime minister』2026-12-11、CBS12／okcfox『Israel's prime minister Benjamin Netanyahu unseated by Gadi Eisenkot vote』（第三級，多篇轉載交叉確認，WebSearch 摘要，未讀以色列國會官方紀錄）／WTI／布蘭特價位：eastmoney／mrjjxw 中文財經媒體轉載2026-12-11（第三級，WebSearch 摘要）／CL=F −5.75%：data/px.json 2026-12-11 自算（第一手）"
   }
  ]
 }

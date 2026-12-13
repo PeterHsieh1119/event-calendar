@@ -1,7 +1,7 @@
 [
  {
   "date": "2026-12-13",
-  "text": "每週：補 6 筆事件（ANT 解禁／NKE／Lutnick 聽證／那指年度重組／CPI 日期更正／12-10 AI 融資歸因缺口），環境五格不動、basis 與 asof 重寫，修掉 mergeRemote 讓已生效的日期更正隨日期前進失效的 bug（16 對同名幽靈事件）"
+  "text": "daily：更新定價 5 筆（Oracle／MU／ECB／BOJ／PCE，BOJ pxd 0.68→0.70）、新增事件 1 筆（尼坦雅胡遭罷黜＋眾院限制對伊朗開戰權，原油單日 −5.75%）、修正 0 筆、清理 3 筆過期逾 60 天條目（JPM／CXMT headline／ASML）、移除 priced.json 已過期的政府撥款期限。缺口期間（12-12／12-13 daily 未執行）的回補：第零步發現前兩天沒有 daily 執行，容器曾卡在 detached HEAD 已 reset 到 origin/main；IBKR 連接器連續故障第 52 天。"
  },
  {
   "date": "2026-12-11",
