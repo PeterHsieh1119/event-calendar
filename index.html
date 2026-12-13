@@ -578,7 +578,7 @@ const HARDCODED_KEY = "";
 /* 跟 sw.js 的 CACHE 同一個字串。按「更新」時會去抓 sw.js 比對，
    不一樣就代表網站本身有新版，要清快取並重新載入——只重抓資料是不夠的。
    兩邊走鐘的話煙霧測試會擋下來。 */
-const APP_VER = "evcal-4c1b2850";
+const APP_VER = "evcal-002f9f91";
 
 const WATCH=[
  {s:"NVDA",n:"NVDA",anchor:"2026-08-26",cat:"earn3",t:"AMC"},
@@ -1003,7 +1003,9 @@ const checksOf=e=>(Array.isArray(e.checks)&&e.checks.length)?e.checks:(CK[e.cat]
 
 function buildBaseline(y0,y1){
   const E=[];
-  const P=(date,kind,title,cat,est,note,checks,t)=>E.push({date,kind,title,cat,est:!!est,note,checks:checks||[],t:t||TOD[cat]||"08:30"});
+  /* gen:true 標記「這一筆是規則引擎每次載入自己重算出來的」，不是任何人記錄下來的事實。
+     mergeRemote 用它判斷一筆過去的事件到底是歷史紀錄還是只是個推算值（見那邊的註解）。 */
+  const P=(date,kind,title,cat,est,note,checks,t)=>E.push({date,kind,title,cat,est:!!est,note,checks:checks||[],t:t||TOD[cat]||"08:30",gen:true});
   const ck=k=>CK[k]||CK.default;
 
   for(let y=y0;y<=y1;y++){
@@ -2153,8 +2155,20 @@ function mergeRemote(list){
          這個 from 閘門會隨著日期前進讓已經生效的更正悄悄失效，
          於是日曆上永久留著同名兩筆，當日分數重複計算，回測也多算一筆事件。
          2026-09-27 實測到 AVGO（9/10 vs 9/2）與 MU（9/24 vs 9/30）兩對就是這樣長出來的。
-         est 的推算日在過去依然受保護，那是 10b(4) 刻意釘住的行為，這裡不放寬。 */
-      if(e.date<from&&(e.est||f.est))continue;
+         est 的推算日在過去依然受保護，那是 10b(4) 刻意釘住的行為，這裡不放寬。
+
+         2026-12-13 補第二個例外：**規則引擎自己算出來的推算日（gen && est）不算歷史紀錄。**
+         上面那個 2026-09-27 的修正只處理了「兩筆都已確認」那一半，於是同一個 from 閘門
+         換個形狀又長回來：規則引擎推 PPI 12/11（est）、官方公布 12/15（確認），
+         12/07 寫進 curated 當天更正是生效的，但等今天追過 12/11 之後閘門開始擋，
+         12/11 那筆幽靈 PPI 就自己回到日曆上——而那一天根本沒有 PPI。
+         判準是來源而不是日期：`gen` 的筆每次載入都由 buildBaseline 重算一次，
+         它不是任何人記錄下來的事實，只是個推算值，被確認的日期取代掉是它應有的結局；
+         events.json／curated.json 進來的筆（不帶 gen）在過去依然受保護，10b(4) 守著這一點。
+         2026-12-13 實測這一條清掉 16 對同名幽靈（PPI 11/11、12/11、Oracle 12/10、
+         央行 12/10、PCE 10/30、11/30、NVDA 11/25、Apple 10/29、Meta／LRCX 10/28 等），
+         逐筆對過 reviews.json：16 個被清掉的日期上一筆複盤都沒有，複盤本來就記在正確的那一天。 */
+      if(e.date<from&&(e.est||f.est)&&!(e.gen&&e.est))continue;
       if(!e.est&&f.est)continue;            // 猜測蓋不掉已確認的日期
       if(exact.has(e.date+"|"+e.title))continue;   // 更正層自己也列了這一天
       const d=Math.abs(parse(f.date)-parse(e.date));

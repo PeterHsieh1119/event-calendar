@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T23:07:23Z",
+ "generated": "2026-12-13T13:27:25Z",
  "items": [
   {
    "date": "2026-10-13",
@@ -453,16 +453,6 @@
   },
   {
    "date": "2026-12-04",
-   "kind": "R",
-   "cat": "headline",
-   "t": "AMC",
-   "est": false,
-   "title": "輝達延後申報 Q3 10-Q、揭露內控重大缺失（董事會調查黃仁勳關係人往來）",
-   "note": "【怎麼進來的】12-07 盤後複盤（reviews.json 2026-12-04「非農就業」那筆）明確點名的歸因缺口：12/4 費半 −6.40% 不能全部算給非農，當天至少還撞上兩件獨立、curated.json 原本沒收錄的 AI／半導體公司端消息，複盤建議 daily 補兩筆 headline，這是其中一筆。【事件】NVIDIA 12/4（五）美股收盤後向 SEC 申報 Form NT 10-Q（遲延申報通知），稱因內控缺失無法如期在期限內公布 FY2027 Q3 10-Q，展延期限到 12/9。公告原因是董事會自 11/8 起對黃仁勳展開的調查——範圍包含黃仁勳與新加坡 Megaspeed International 一名前任高層的關係、以及前銷售長 Ajay Puri 與 SMCI 一名前銷售主管的關係，公告稱高階管理層未依公司利益衝突政策申報這些關係，已構成內控重大缺失（material weakness）。這是 NVIDIA 自 2006 年 9 月以來第一次財報遲交。公告前 Semafor 已先報導延遲傳聞，市場消息面在正式公告前就已經開始反應（股價當天盤中已下跌約 7.8%），公告本身在收盤後才正式發布，故 t 填 AMC，但要注意股價的反應主要發生在盤中（傳聞階段），不是收盤後才開始跌。【這跟 11/12 那筆 CEO 異動是不是同一件事】不是——11/12 那筆是黃仁勳辭任總裁／執行長／董事（後於 11/23 逆轉回任），這次 11/8 起的調查對象是黃仁勳與一名新加坡公司前高層的關係往來、以及銷售長層級的另一組關係，是治理調查的延續與升級（從『個人行為』升級到『內控缺失＋財報遲交』），不是同一輪事件的重複報導。【為什麼 kind 選 R】這不是改變當期現金流或盈餘指引的分子端消息，是治理與內控可信度的風險溢酬事件——財報遲交本身代表審計與內控流程出了問題，市場對公司治理與揭露品質重新定價。【還沒解決的部分】WebSearch 查不到 12/9 展延期限到期時 10-Q 是否已經如期補交，這部分留給下一趟（12/9 之後）複查；若再度跳票，是這一條治理風險的延續，不是新事件。",
-   "src": "stockanalysis.com『Nvidia delays its 10-Q and reports material weaknesses in its financial controls, citing the Huang investigation』、investinglive.com『Nvidia shares tumble on a report they will delay 10-Q filing』、finimize.com『Nvidia may miss its SEC filing deadline』、aiweekly.co『Nvidia Set to Miss SEC 10-Q Deadline as CFO Cites Risk Review』（皆第三級，WebSearch 摘要，2026-12-07 查詢，未讀 NVIDIA 向 SEC 申報的 Form NT 10-Q 原文——sec.gov 在此環境連不出去）；原始歸因缺口來自 reviews.json 2026-12-04「非農就業」複盤 memo（引用 Bloomberg 經 Swissinfo 轉載 2026-12-04）"
-  },
-  {
-   "date": "2026-12-04",
    "kind": "N",
    "cat": "headline",
    "t": "12:00",
@@ -470,6 +460,16 @@
    "title": "WSJ：OpenAI 11月底年化營收run-rate約500億美元、較第四季內部目標低近20%，AI晶片股全面重挫",
    "note": "【怎麼進來的】同上一筆（12-07 盤後複盤明確要求 daily 補的第二筆 headline）。【事件】《華爾街日報》報導（經 Proactive Investors、Blockspace Media、FourWeekMBA 等轉載，約 12/3 美東時間發出、12/4 擴散），OpenAI 11 月底年化營收（annualized run rate）約 500 億美元，較公司內部第四季目標低近 20%。【這是不是跟 10/8 那筆同一件事】**不是同一次報導，但是同一條敘事第三次出現**：2026-04-28 曾有一輪（WSJ 報導 OpenAI 未達內部成長目標，NVDA 當天跌超 3%）、2026-10-08 FT 報導過一次幾乎一樣的數字組合（年化約 500 億美元 vs 傳聞 700 億美元，那一筆已因超過 curated.json 60 天清理門檻被本趟移除），這是 2026 年內第三次同一個『OpenAI 營收不如預期』的敘事反覆出現、每次都伴隨晶片股重挫——值得記錄成模式本身，不只是單次新聞：市場似乎每隔幾個月就會對同一個疑慮重新定價一次，顯示這個疑慮從未被真正解決或證實推翻（10/8 之後曾有後續報導稱部分落差是 OpenAI 與 Anthropic 計入雲端夥伴營收的口徑不同造成，NVDA／MU 當時因此反彈，但這次 12/4 的報導顯示疑慮又重新浮現，口徑解釋沒有一次性解決問題）。【反應，數字引用自複盤 memo，已用 WebSearch 交叉確認方向一致】AMD −5.6%、Intel −4.9%、Micron −4.8%、NVDA −4.2%、SMCI −4.1%，南韓三星／SK 海力士同日重挫逾 6%；另查到 CoreWeave −11%、Nebius −10%、Iren −9%、ARM −9%（CNBC 數字，經轉載），顯示這次傷得最重的是雲端／AI 基礎設施這一層而不是傳統晶片龍頭，跟 10/16 那一輪（CoreWeave 融資成本疑慮）受傷族群重疊。【沒有跟著動的那一邊，複盤已指出】標普 500 當天上漲家數多於下跌家數（breadth 偏多），代表這次重挫集中在 AI／晶片這一籮筐，不是普遍性的經濟衰退恐慌——這一點跟同日非農重挫的『regime shock=−1 成長恐慌』敘事有缺口，兩者的反應量級無法完全拆分，複盤 memo 已明確記錄這個 confound，這裡不重複判斷。【為什麼 kind 選 N】改寫的是市場對 AI 下游（OpenAI）營收能否撐住上游晶片／雲端資本支出的預期，直接影響分子端的未來出貨與盈餘假設，跟 10/8 那筆的理由一致。",
    "src": "fourweekmba.com『OpenAI's Run-Rate Stalls at $50B, 20% Below Plan: WSJ』、blockspace.media『OpenAI's run rate stalls at $50 billion, 20% below fourth-quarter target: WSJ』、valueaddvc.com、cryptobriefing.com『OpenAI's revenue run rate nears $50 billion, short of the numbers investors expected』（皆第三級，WebSearch 摘要，2026-12-07 查詢，未讀 WSJ 原文——該網域付費牆且此環境大概率連不出去，未測試）／個股跌幅：reviews.json 2026-12-04「非農就業」複盤 memo 引用 Bloomberg 經 Swissinfo 轉載 2026-12-04（第三級）／CoreWeave 等雲端股跌幅：本趟 WebSearch 另查到 CNBC 數字經轉載（第三級）"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "R",
+   "cat": "headline",
+   "t": "AMC",
+   "est": false,
+   "title": "輝達延後申報 Q3 10-Q、揭露內控重大缺失（董事會調查黃仁勳關係人往來）",
+   "note": "【怎麼進來的】12-07 盤後複盤（reviews.json 2026-12-04「非農就業」那筆）明確點名的歸因缺口：12/4 費半 −6.40% 不能全部算給非農，當天至少還撞上兩件獨立、curated.json 原本沒收錄的 AI／半導體公司端消息，複盤建議 daily 補兩筆 headline，這是其中一筆。【事件】NVIDIA 12/4（五）美股收盤後向 SEC 申報 Form NT 10-Q（遲延申報通知），稱因內控缺失無法如期在期限內公布 FY2027 Q3 10-Q，展延期限到 12/9。公告原因是董事會自 11/8 起對黃仁勳展開的調查——範圍包含黃仁勳與新加坡 Megaspeed International 一名前任高層的關係、以及前銷售長 Ajay Puri 與 SMCI 一名前銷售主管的關係，公告稱高階管理層未依公司利益衝突政策申報這些關係，已構成內控重大缺失（material weakness）。這是 NVIDIA 自 2006 年 9 月以來第一次財報遲交。公告前 Semafor 已先報導延遲傳聞，市場消息面在正式公告前就已經開始反應（股價當天盤中已下跌約 7.8%），公告本身在收盤後才正式發布，故 t 填 AMC，但要注意股價的反應主要發生在盤中（傳聞階段），不是收盤後才開始跌。【這跟 11/12 那筆 CEO 異動是不是同一件事】不是——11/12 那筆是黃仁勳辭任總裁／執行長／董事（後於 11/23 逆轉回任），這次 11/8 起的調查對象是黃仁勳與一名新加坡公司前高層的關係往來、以及銷售長層級的另一組關係，是治理調查的延續與升級（從『個人行為』升級到『內控缺失＋財報遲交』），不是同一輪事件的重複報導。【為什麼 kind 選 R】這不是改變當期現金流或盈餘指引的分子端消息，是治理與內控可信度的風險溢酬事件——財報遲交本身代表審計與內控流程出了問題，市場對公司治理與揭露品質重新定價。【還沒解決的部分】WebSearch 查不到 12/9 展延期限到期時 10-Q 是否已經如期補交，這部分留給下一趟（12/9 之後）複查；若再度跳票，是這一條治理風險的延續，不是新事件。",
+   "src": "stockanalysis.com『Nvidia delays its 10-Q and reports material weaknesses in its financial controls, citing the Huang investigation』、investinglive.com『Nvidia shares tumble on a report they will delay 10-Q filing』、finimize.com『Nvidia may miss its SEC filing deadline』、aiweekly.co『Nvidia Set to Miss SEC 10-Q Deadline as CFO Cites Risk Review』（皆第三級，WebSearch 摘要，2026-12-07 查詢，未讀 NVIDIA 向 SEC 申報的 Form NT 10-Q 原文——sec.gov 在此環境連不出去）；原始歸因缺口來自 reviews.json 2026-12-04「非農就業」複盤 memo（引用 Bloomberg 經 Swissinfo 轉載 2026-12-04）"
   },
   {
    "date": "2026-12-09",
@@ -490,6 +490,16 @@
    "title": "Adobe 財報（FY2026 Q4 及全年）",
    "note": "【怎麼進來的】每週前瞻掃描（任務一）。Adobe 不在 `index.html` 的 `WATCH` 清單裡，所以規則引擎完全不會生成它，日曆上原本一筆都沒有——這不是日期錯誤，是整件事缺席。\n\n【事件】FY2026 Q4 暨全年財報，12/9（三）美股收盤後公布，法說電話太平洋時間 14:00（＝美東 17:00）。\n\n【cat】不是那斯達克前五大，走 earn2（B=42），與同檔 Costco（2026-09-24）、Oracle、AVGO 同級，不抬到 earn3。\n\n【為什麼值得補】12/9 這一天已經是本月最擁擠的一天：FOMC 決議＋點陣圖（14:00，score 98）與 AVGO 盤後財報同日。Adobe 再疊上去之後，當天盤後同時有兩檔分子端權值財報（AVGO 偏 AI 硬體需求、Adobe 偏 AI 軟體變現），而兩者都在同一個 FOMC 決議的盤後時段——**隔一個交易日（12/10）的指數變動會同時混進 FOMC、AVGO、Adobe 三件事，而 12/10 本身又有 CPI（08:30，score 92）**。這一天的複盤事後幾乎拆不開，先在這裡記下這個 confound，比事後再補判讀便宜。\n\n【不寫進數值欄位的部分】搜尋摘要裡出現的 Q4 財測（營收 68.0–68.5 億美元、non-GAAP EPS 6.30–6.35 美元）是公司 9/10 財報時給的 guidance，不是當期市場共識，依 `_shared.md` 六之一第 8 點不抄進任何結構化欄位；要用共識是 priced.json 接近公布日時另外查。\n\n【歷史反應】網站的「歷史反應」會自己從 px.json 算同類事件的分布，這裡不手動補——Adobe 的個股反應 px.json（只有七個指數標的）本來就算不出來，而指數層面的反應不該掛給一檔非前五大的個股財報（這跟任務三記錄的 earn* 被解釋變數不對是同一個問題）。",
    "src": "Adobe 投資人關係頁（adobe.com/investor-relations，列出 12/9 法說電話太平洋時間 14:00；該網域未讀原文，內容取自 WebSearch 摘要，實質第三級）／finviz『Adobe to Announce Q4 & FY2026 Earnings Results on Dec. 9, 2026』2026-11 轉載（第三級）／investingnews.com 同題轉載（第三級）／ifyouspent Adobe earnings preview（第三級，並自註未找到獨立的日期新聞稿，只有 IR 頁掛著時間）。三方對 12/9 盤後一致，無衝突。"
+  },
+  {
+   "date": "2026-12-10",
+   "kind": "R",
+   "cat": "headline",
+   "t": "BMO",
+   "est": false,
+   "title": "AI 資料中心融資疑慮：nScale 暫停西維吉尼亞廠區（供 Anthropic 算力）、輝達首度warn 夥伴融資困難",
+   "note": "【怎麼進來的】每週前瞻的歸因缺口反推（_shared.md 一之四）。px.json 自算 12/10：QQQ −3.23%、費半 −4.69%，是這一週最大的單日下跌；但當天排程上只有 CPI（08:30）、初領失業金、台積電月營收、Costco 盤後。而 11 月 CPI 完全符合共識（年增 3.7%、月減 0.1%，核心月增 0.2%、年增 2.9%），10Y 當天只動 −0.8bp——一個符合預期的通膨數據配上幾乎沒動的殖利率，解釋不了指數 −3.23%。這一天的變動掛不上日曆上任何一筆，所以回頭查。【查到的事件】三件事同一天打在 AI 交易上：(1) 輝達支持的 nScale 宣布暫停西維吉尼亞一座關鍵資料中心的興建，該廠區原本要供 Anthropic 算力；(2) 路透報導輝達首度warn 資料中心夥伴在融資、土地與電力三方面都遇到困難；(3) 輝達當日 −5.5%（路透），是最近七個交易日裡的第六根黑，並一度觸及 19 個月低點。那斯達克綜合指數收 23,334.34（−3.03%）、費半收 8,794.95（−4.69%），費半這個數字跟 px.json 自算完全一致，是這一筆最硬的交叉驗證。【為什麼 cat 選 headline、kind 選 R】沒有排程，依定義不會被 price in（PXD0 給 0.15），而且改變的不是哪一家的本季現金流指引，是市場對『AI 資本支出這一輪到底能不能用融資撐完』這件事的風險定價——所以 kind 標 R。注意它跟 12/04 那筆 OpenAI 年化營收不如預期是同一條主線的第二個實例：11 月以來打 AI 交易的事件一路從需求端（營收）移到融資端（資金、電力、土地），這是正回饋的典型形狀（_shared.md 一之三）——不是基本面在動，是部位與資金成本在互相餵。【它修掉的歸因錯誤】沒有這一筆，12/10 的 −3.23% 會被複盤整筆歸給 CPI，而 CPI 當天是符合預期的；校準表上 cpi 這一類的平均 z 會被這一天墊高，而 cpi 的 B 已經是 72。這正是任務三那張表要剔除『同一吸收日上有更大事件』的理由。【台灣端的延伸，不另立一筆】台股 12/11 −5.31%（−2,065.73 點，收 36,814.39，史上第 6 大收盤跌點，三大法人賣超約 707.89 億），台積電單日跌 100 元收 2,010 元。多家媒體一致把它歸因於美股 12/10 科技股重挫，沒有任何台灣自己的新事件，所以不另立條目——亞洲時段吸收的是這一筆。但要記一句：台股 −5.31% 大於費半 −4.69%，而且 12/11 當天美股費半其實是反彈 +4.24% 的，台股沒有跟上，加上媒體點出『一個半月內三次重跌 10%』，比較像是部位在減（去槓桿）而不是新資訊在傳導。【老實說清楚】t 填 BMO：路透與 nScale 的消息在美股開盤前就在跑（盤前期指已走弱），整個交易時段都在交易這件事，但沒有任何來源給出確切的發布時刻，所以用 BMO 而不是編一個 HH:MM。輝達跌幅各家不一致（路透 5.5%、wisevoter 4.6%），note 裡採路透那個；另有一篇把 −14% 掛在週一那一場，跟 12/10 的 −5.5% 衝突，依 _shared.md 第五節不採用。",
+   "src": "路透（經 finance.yahoo.com『Wall St tumbles around 3% as AI fears jolt tech, more rate hikes seen』與 businessday.co.za『Wall St tumbles as renewed AI fears jolt tech shares』兩站轉述，第三級，WebSearch 摘要，未讀原文）：輝達首度warn 夥伴融資／土地／電力困難、輝達 −5.5%、最近七場的第六根黑／Seoul Economic Daily『U.S. Stocks Tumble on Rate Fears, AI Funding Strains; Nasdaq Falls 3%』2026-12-11（第三級）／bbntimes『Nasdaq Tumbles 3.03% to 23,334.34 as Nvidia Slides and the Nscale Pause Rattles the AI Trade』：nScale 暫停西維吉尼亞廠區、那指收 23,334.34、費半收 8,794.95（第三級，WebSearch 摘要）／費半 −4.69% 與 QQQ −3.23%：data/px.json 2026-12-10 自算（第一手）／CPI 實際值（年增 3.7%、月減 0.1%、核心年增 2.9%，皆符合共識）：中央廣播電臺與 Yahoo 奇摩股市轉述 BLS 2026-12-10 08:30 ET 發布（第三級，WebSearch 摘要，bls.gov 連不出去）／台股數字：data/px.json 自算（−2,065.73 點、−5.31%、收 36,814.39）＋Yahoo 奇摩股市『史上第6大收盤跌點！台股重挫2065點』與 PChome／NowNews 轉述（第三級，法人賣超 707.89 億、台積電收 2,010 元）"
   },
   {
    "date": "2026-12-10",
@@ -523,6 +533,16 @@
   },
   {
    "date": "2026-12-15",
+   "kind": "R",
+   "cat": "quad",
+   "t": "09:30",
+   "est": true,
+   "title": "Anthropic（ANT）首批鎖定期解禁，最多 3.03 億股",
+   "note": "【怎麼進來的】每週前瞻掃描（任務一）。富途專題頁連不出去，改用 WebSearch 撈下週前瞻，鉅亨網／Yahoo 奇摩股市的同一篇下週前瞻標題把「Anthropic 3.03億股解禁」跟甲骨文、美光財報與四巫日並列成 12/14–18 那一週的四件大事，日曆上完全沒有這一筆。【事件】Anthropic（ANT）2026-11-19 才在那斯達克掛牌（見同檔 11-19 條目），招股書（424B4）排的不是常見的單一 180 天到期，而是分段解禁；12/15 是掛牌後第一段，最多 3.03 億股變成可賣（約 1.74 億 A 股＋1.29 億 N 股），以 11 月底收盤附近計價約 270 億美元規模。【為什麼記一筆解禁】它跟財報、數據都不同：沒有任何新資訊，純粹是可流通股數跳增。傳導走的是供給與部位，不是現金流也不是折現率——所以 kind 標 R。ANT 又剛好在 12/21 進那斯達克 100（見 12-21 條目），兩件事隔 4 個交易日，一邊是供給放大、一邊是指數型買盤，同一檔股票上互相抵銷的方向，讀的時候不要只看一邊。【cat 為什麼是 quad】合法清單裡沒有「籌碼／流動性事件」這一格。quad（B=24、w 只吃 vol、ch 只走 erp=.5）的傳導形狀跟解禁完全對得上：不動盈餘、不動利率，只動不確定性的定價，而且在波動低、部位擁擠時放大——這也是本檔既有的慣例（S&P 500 成分股異動 10/06、MSCI 指數審查 11/30 都掛 quad）。label 會顯示成「四巫日」，那是這一格名字的限制，不是判讀錯了。真正該做的是另開一格給籌碼事件，已寫進回報當下一項工程改進的候選。【老實說清楚】日期與股數只有第三級來源，原始 424B4 在 sec.gov、這個環境連不出去（_shared.md 第六節），所以標 est: true。12/15 與 3.03 億股這兩個數字在八個以上彼此獨立的整理站加上鉅亨那篇前瞻標題上一致，可信度還可以；但後面幾段的日期各家說法互相矛盾（有的寫 1/19 與 2/2，有的寫 1/5），那幾筆一律不寫（_shared.md 第七節）。",
+   "src": "鉅亨網／Yahoo 奇摩股市『下週美股大事一次看！Anthropic 3.03億股解禁、甲骨文美光財報登場、四巫日同步引爆』（第三級，WebSearch 摘要，未讀原文）／cryptobriefing『Anthropic IPO lockup expiration dates』、admiralmarkets『Anthropic Stock: Nasdaq-100 Entry and Lock-Up Key Dates』、roboforex、mlq.ai、fourweekmba 等多站一致指向 12/15、最多 3.03 億股（1.74 億 A＋1.29 億 N）（皆第三級整理站，WebSearch 摘要）／原始 424B4（sec.gov，第一級）未讀，該網域被 egress proxy 擋"
+  },
+  {
+   "date": "2026-12-15",
    "kind": "D",
    "cat": "ppi",
    "t": "08:30",
@@ -553,6 +573,16 @@
   },
   {
    "date": "2026-12-17",
+   "kind": "N",
+   "cat": "earn1",
+   "t": "AMC",
+   "est": false,
+   "title": "NKE 財報（FY2027 Q2）",
+   "note": "【怎麼進來的】每週前瞻掃描（任務一）。查下週美股大事時，英文週前瞻（CNBC、thesmartinvestor、stocktitan）都把 Nike 跟甲骨文、美光並列成那一週的三大財報，但日曆上 12/17 只有美光、央行、ECB、初領失業金，Nike 這一筆是空的。部分日曆把它排在 12/16，所以回頭查了官方公告確認。【事件】NIKE, Inc. 2026-11-20 的投資人新聞稿排定 FY2027 Q2 財報於 2026-12-17（週四）美西 13:15（＝美東 16:15，盤後）發布，法說會美西 14:00。市場共識 EPS 約 0.38 美元、營收約 111 億美元，去年同季 EPS 0.53，是衰退而不是成長的一季；11 月投資人日重申了 FY2027 全年指引但沒給本季數字。【cat 為什麼是 earn1 而不是 earn2】沿用本檔 10-01 那筆 NKE FY2027 Q1 的判定：它對那斯達克 100 的權重貢獻很小，earn2 的 conc 權重（.35）會高估它；earn1（B=26、conc .2）對得上。【怎麼讀】真正的分子端資訊在中國區與庫存去化的進度，以及重整費用對毛利率的拖累還剩多少——不是本季 EPS 本身。這一類事件對 QQQ 的單日作用通常很小，它的價值在於它是年底消費端的實測點之一，跟同一週的 11 月零售銷售（12/16）讀在一起才有意義。【時間欄位】t 填 AMC：美東 16:15 公布，打到的是 12/18（週五，同時是四巫日）那個交易日，不是 12/17。",
+   "src": "NIKE, Inc.『NIKE, Inc. Announces Second Quarter Fiscal 2027 Earnings and Conference Call』2026-11-20（investors.nikeinc.com 為第一級，該網域連不出去，經 WebSearch 摘要與 stockhouse.com／cbonds.com／6ix.com 三方轉述交叉一致：12/17、美西 13:15 發布、14:00 法說；第一級內容但未讀原文）／共識 EPS 0.38、營收 111 億：finexus.net 與 forex.com 週前瞻（第三級，WebSearch 摘要）／FY2027 全年指引重申：tradingkey.com 2026-12-12（第三級）"
+  },
+  {
+   "date": "2026-12-17",
    "kind": "D",
    "cat": "cbc",
    "t": "TPE:16:00",
@@ -560,6 +590,16 @@
    "title": "中央銀行理監事聯席會議",
    "note": "日期更正：規則引擎用「FOMC 點陣圖會議日 +1」推到 12/10，但央行公告的 115 年預定日期是 3/19、6/18、9/17、12/17 四場，第四季那一場是 12/17（週四），跟推算差 7 天。前三場（3/19、6/18、9/17）都已照這份公告如期舉行，所以這份排程是可信的。【為什麼這次推算會失準】12/9 的 FOMC 點陣圖會議之後隔一個台北日是 12/10，但央行第四季例會固定排在 12 月中下旬，不是緊跟 FOMC——9 月那次剛好對上只是巧合。這條推算規則在 3 月與 6 月也對不上（3/18 FOMC +1＝3/19 對上了，6/17 +1＝6/18 也對上了），四場裡錯一場，規則本身先留著，用 curated 逐場覆蓋。會後同日舉行記者會。",
    "src": "中央銀行新聞稿『115年中央銀行理監事聯席會議預定日期』（cbc.gov.tw，該網域被 egress proxy 擋下，未讀官方原文，數字取自 WebSearch 搜尋摘要與 Yahoo 奇摩股市轉載，實質為第三級）／9/17 那場如期舉行：中央社 2026-09-12、聯合新聞網 2026-09-17（第三級，搜尋摘要）"
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "R",
+   "cat": "tariff",
+   "t": "10:00",
+   "est": true,
+   "title": "商務部長 Lutnick 參議院銀行委員會聽證（輝達晶片轉運中國、出口管制）",
+   "note": "【怎麼進來的】每週前瞻掃描（任務一）。中文週前瞻提到「晶片出口管制接受國會檢視、商務部長將出席參議院聽證」，日曆上沒有，回頭用英文查到確切日期。【事件】美國商務部長 Howard Lutnick 將於 12/17 出席參議院銀行委員會（Senate Banking Committee），就輝達晶片是否被轉運到中國、以及出口管制執行上的漏洞作證。來龍去脈：他原先排定 12/10 出席但臨時退出，委員會主席 Tim Scott 揚言發傳票，12/02 他改口「沒有什麼要隱瞞」並同意 12/17 公開作證。同一段時間另有兩條相關發展：Punchbowl 報導他私下要共和黨參議員把責任推給財長 Bessent（商務部否認），以及他公開表示晶片轉運案還會有更多起訴。【cat 為什麼是 tariff】這一格的 label 是「關稅／出口管制」（B=40、w 吃 vol .25、ch 以 erp .70 與 eps −.45 為主），正好是出口管制聽證的傳導形狀：它不改變本季現金流，改的是「對中國的 AI 晶片生意還能做多久」這個折現在股價裡的政策風險，而輝達與整條 AI 供應鏈（含費半、台積電）是直接受體。kind 標 R。【為什麼值得記】12/17 本來已經很擠（美光財報盤後、Nike 財報盤後、台灣央行、ECB、初領失業金），再疊一個對費半有直接作用的政策事件——複盤時如果不知道這一筆在同一天，很容易把當天費半的變動整筆歸給美光。這正是 _shared.md 一之四在講的事。【老實說清楚，所以標 est】兩件事沒確認：一是形式仍有雜音，多數媒體（CNBC、The Hill、華盛頓時報、Benzinga）寫公開聽證、商務部也證實改為公開，但有一個整理站寫成閉門具結訪談；二是開始時間查不到，t 填 10:00 是參議院銀行委員會的慣例時段，不是公告值。兩者都不確定，所以整筆標 est: true，不要讓它看起來像已確認的排程。",
+   "src": "CNBC『Lutnick says he's OK with public Senate hearing on Dec. 17』2026-12-02（第三級，WebSearch 摘要，未讀原文）／The Hill『Lutnick says he \"has nothing to hide\", agrees to public hearing』（第三級）／華盛頓時報 2026-12-02『Lutnick to speak to senators about Nvidia and chip exports in mid-December』（第三級）／Benzinga 2026-12（第三級）四方對 12/17 這個日期交叉一致、數字與句子不同不是同一份通稿；形式有歧異（casrai.org 寫具結訪談）；開始時間無任何來源，10:00 為委員會慣例推定"
   },
   {
    "date": "2026-12-17",
@@ -580,6 +620,16 @@
    "title": "日本央行利率決議（含展望報告）",
    "note": "【怎麼進來的】每週前瞻（任務一），接在 9/18、10/30 那兩筆後面，是 2026 年最後一場。【事件】12/17–18（四–五）兩天議息，決議與展望報告（Outlook Report，季頻）於 12/18 日本時間約 11:30–12:30 公布，總裁記者會 15:30 JST。這一場跟 ECB（12/17）、台灣央行（12/17）擠在同一組日子，跟 9 月、10 月那兩次三家央行相鄰是同一種排列。【為什麼這一場特別值得標】報導普遍把 12 月這場讀成「幾乎已經鎖定升息」——總裁植田的措辭被解讀為政策階段轉換，大和證券等機構明確預期 12 月升息。10/30 那場維持 1.25% 不動。也就是說，這是這一輪裡市場預期會真的動的那一場，不是例行場次。【歷史脈絡（任務二之二：px.json 兩年窗口蓋不到，所以寫在 note 而不是數值欄位）】上一次 BOJ 升息引發跨市場連鎖反應是 2024/07/31 升息 15bp 到 0.25% 之後那一週：2024/08/05（週一）日經 225 單日 −12.4%，1987 年以來最差單日，標普 500 當日約 −3.0%、那斯達克約 −3.4%，USD/JPY 從約 155 走到約 143。要特別記下的是後半段——標普當日開盤一度 −4%，午盤被買回，那一整週淨變動只有約 −0.04%：**指數層級的衝擊很猛但很短**，真正持續的是部位（套利平倉）而不是基本面，正是 _shared.md 一之三講的正回饋型態。這些數字不要寫進 metrics 或任何數值欄位，它們不是這一次事件的共識或實際值。【判讀重點】看的是日圓與日本長端，而不是日本股市本身；對美股的傳導要看有沒有出現「波動升→追繳→更多平倉」的自我強化，一旦出現，「已定價」這個概念會失效。",
    "src": "BOJ 2026 會議日程：MarketUpdate『Bank of Japan Meeting Dates 2026–2027』與 SmartCalendars BOJ 行事曆（均列 12/17–18、決議 12/18）、political.org 2026-11-01（提到 10/30 維持 1.25%、次場 12/17–18）、FinanceCalendar；12 月升息預期：investinglive『Daiwa sees next BOJ rate hike in December』、political.org『Ueda all but locks in December rate hike』；2024/08 歷史數字：Trustnet（日經 −12.4%、1987 年以來最差）、Fair Observer（標普 −3%、那斯達克 −3.4%）、ConvexTrade 週／日回顧（標普當週淨 −0.04%、USD/JPY 155→143）。全部第三級，WebSearch 摘要，2026-11-15 查詢，未讀 boj.or.jp 官方原文——該網域連不出去"
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "R",
+   "cat": "quad",
+   "t": "09:30",
+   "est": false,
+   "title": "那斯達克 100 年度成分股調整生效（Anthropic 納入、CoreWeave 等 5 檔剔除）",
+   "note": "【怎麼進來的】每週前瞻掃描（任務一）查 Anthropic 解禁時一起撈到，日曆上 12/21 當天完全空白。【事件】那斯達克 100 指數年度成分股調整於 2026-12-21（週一）開盤前生效。Anthropic, PBC（ANT）依 Fast Entry 條款納入——新掛牌公司可以跳過一般的等待期，它 11/19 才上市。同一次調整還納入 General Motors、Hilton Worldwide、Kimberly-Clark、Medline，剔除 CoreWeave、Alnylam Pharmaceuticals、DexCom、Microchip Technology、Old Dominion Freight Line。【為什麼記一筆指數調整】這是這份日曆唯一直接作用在 QQQ 本身的事件類型：被動資金必須照新權重換手，換手集中在生效前那個交易日的收盤，也就是 12/18——而 12/18 剛好是四巫日。兩個機械性的流量事件撞在同一個收盤，那一天的尾盤量會明顯放大，複盤時不要把它讀成資訊驅動的變動。剔除名單裡 CoreWeave 與 Microchip 都是 AI 供應鏈的名字，被動賣壓會打到費半這一端。【cat 與 kind】cat 用 quad，沿用本檔既有慣例（S&P 500 成分股異動 10/06、MSCI 11 月指數審查 11/30 都是 quad）：它不動盈餘、不動折現率，只動風險溢酬與波動，傳導形狀對得上。kind 標 R。t 填 09:30：生效在 12/21 開盤前，所以 12/21 這個交易日整天都在新權重下，但要注意真正的成交壓力在 12/18 收盤。【日期可信】那斯達克自己的新聞稿明寫 effective prior to market open on Monday, December 21, 2026，屬第一級。公告日本身兩邊說法不同（GlobeNewswire 稿頭 12/03、路透寫 12/11 週五宣布），但生效日兩邊一致，est 標 false。【歷史脈絡（任務二之二）：px.json 只有一次樣本，所以網站的「歷史反應」這一段參考價值有限】年度重組一年只有一次，而 px.json 起自 2024-12-12，兩年的資料裡只涵蓋得到 **2025 年 12 月那一次**，也就是說這個事件的歷史反應只有 n=1，不要拿它當分布看。那一次的實際走勢（px.json 自算）：換手集中的 2025-12-19（週五、四巫日收盤）QQQ **+1.30%**、費半 **+2.98%**；生效日 2025-12-22（週一開盤前生效）QQQ **+0.35%**、費半 +1.10%。**結論跟 _shared.md 一之四那個教訓一樣**：生效日當天的指數變動其實很小（+0.35%），大的那一根落在換手的那個收盤、而且那天同時是四巫日，兩件事混在一起事後拆不開。所以今年也不要預期 12/21 當天指數會大動——要看的是 12/18 的尾盤，以及被剔除的 CoreWeave／Microchip 這兩檔AI 供應鏈名字在費半那一端的賣壓。那一次的結構也可以當對照：2025 年是 6 進 6 出（納入 Alnylam、Ferrovial、Insmed、Monolithic Power、Seagate、Western Digital，剔除 Biogen、CDW、GlobalFoundries、Lululemon、ON Semiconductor、The Trade Desk），2025-12-12 公告、2025-12-22 開盤前生效——跟今年 5 進 5 出、12/21 開盤前生效是同一個節奏（都綁在 12 月第三個週五的季度選擇權到期）。值得一提的是 Alnylam 2025 年底才被納入，今年就被剔除，一年進出一輪。這幾個歷史數字只寫在 note，沒有寫進任何數值欄位（任務二之二的規定）。",
+   "src": "Nasdaq, Inc.『Anthropic, PBC to Join the Nasdaq-100 Index®; Inclusion to Coincide with Annual December Reconstitution』ir.nasdaq.com（第一級，WebSearch 摘要，未讀原文，該網域未實測但官方網域在本環境一律連不出去）／CNBC『Anthropic will join the Nasdaq-100 on Dec. 21』2026-12-03（第三級）／路透（經 investing.com『Anthropic to join tech heavyweights in Nasdaq 100 on December 21』）給出完整的納入與剔除名單（第三級，WebSearch 摘要）／歷史脈絡：2025 年 12 月那一次的日期與名單——Nasdaq, Inc.『2025 Nasdaq-100 Annual Reconstitution』（nasdaq.com，第一級，WebSearch 摘要，未讀原文）與 quiverquant.com 完整名單（第三級）；2025-12-19／12-22 的 QQQ 與費半日報酬為 data/px.json 自算（第一手）"
   },
   {
    "date": "2026-12-23",
@@ -640,6 +690,16 @@
    "title": "非農就業",
    "note": "12月非農（涵蓋2026年12月就業數據）規則引擎原推算在2027-01-01，但那天是元旦聯邦假日，美股不開盤，BLS不會在假日公布。官方2027年發布排程已排定順延至2027-01-08（週五）公布。",
    "src": "bls.gov 2027年發布排程（第一級，schedule/2027/01_sched.htm 與 01_sched_list.htm，WebSearch 2026-12-04 摘要，未讀原文全文但確認頁面本身是 bls.gov 官方網域）"
+  },
+  {
+   "date": "2027-01-13",
+   "kind": "D",
+   "cat": "cpi",
+   "t": "08:30",
+   "est": false,
+   "title": "CPI",
+   "note": "【這是日期更正，不是新事件】規則引擎把 2026 年 12 月份的 CPI 推在 2027-01-12（標 est），但勞工統計局（BLS）官方的 2027 年 1 月發布時程表排的是 2027-01-13（週三）08:30 ET。同名、相距 1 天，更正層會下架推算的那一筆（_shared.md 第三節、mergeRemote 的 ±10 天規則）。【為什麼這一趟才抓到】1/13 已經超出「接下來 4 週」的視窗一點點（本趟是 12/13），但查 2027 年 1 月第一週的總經日程時 BLS 的時程表一起回來了，順手核對就發現推算日是錯的。錯一天對 CPI 這種 B=72 的事件不是小事：它會讓當天的 dayScore 掛在沒有事件的 1/12 上，也會讓複盤去對錯一天的價格反應。【同一份時程表另外兩個值】12 月非農排 2027-01-08（跟日曆上已有的那筆一致，不用動）；2027 年 1 月份 CPI 排 2027-02-11，而規則引擎推 2027-02-09——那一筆同樣是錯的，但它在兩個月後，留給之後的每週前瞻處理，這一趟不先寫（週前瞻要的是接下來 4 週，寫太遠只會增加之後要維護的筆數）。PPI 的 1 月日期查不到官方值（只有第三級整理站給 2 月以後的），所以不動日曆上 1/13 那筆 est PPI。",
+   "src": "BLS『Schedule of Releases for the Consumer Price Index』bls.gov/schedule/news_release/cpi.htm 與『Schedule of Selected Releases for January 2027』bls.gov/schedule/2027/01_sched_list.htm（第一級，WebSearch 摘要，未讀原文，bls.gov 被 egress proxy 擋）：12 月份 CPI 2027-01-13 08:30 ET、12 月非農 2027-01-08 08:30 ET。另有一個第三級整理站寫 2027-01-14，與 BLS 衝突，依 _shared.md 第五節以第一級為準"
   },
   {
    "date": "2027-06-01",

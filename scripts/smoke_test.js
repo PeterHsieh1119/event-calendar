@@ -98,7 +98,9 @@ const EXPORT = "\n;globalThis.__T={CAT:CAT,PXD0:PXD0,TOD:TOD,REGIME_DEF:REGIME_D
   // 第 33 組要用的：同樣只是把既有的東西露出來，沒有改動任何既有斷言。
   "TLPPD:TLPPD,defaultPPD:defaultPPD,getPPD:function(){return PPD;},"+
   // 第 34 組要用的：同樣只是把既有的東西露出來，沒有改動任何既有斷言。
-  "regimeAt:regimeAt,applyRegime:applyRegime};\n";
+  "regimeAt:regimeAt,applyRegime:applyRegime," +
+  // 第 36 組要用的：同樣只是把既有的東西露出來，沒有改動任何既有斷言。
+  "buildBaseline:buildBaseline};\n";
 
 try {
   vm.createContext(sandbox);
@@ -1806,6 +1808,72 @@ catKeys.forEach((k) => {
     cj.matched + cj.unmatchedCat + cj.unparsable <= cj.reviewsTotal,
     cj.matched + "+" + cj.unmatchedCat + "+" + cj.unparsable + " vs " + cj.reviewsTotal);
   }
+}
+
+/* ── 36. 規則引擎的推算日不是歷史紀錄（2026-12-13 新增）──
+   10b 那四條釘住「誰蓋得掉誰」，但它的 from 閘門（過去的事件不動）會讓一個**已經生效的更正
+   隨著日期前進悄悄失效**。2026-09-27 修掉了「兩筆都已確認」那一半，另一半沒修：
+   規則引擎推 PPI 12/11（est）、官方 12/15（確認），12/07 寫進 curated 當天更正是生效的，
+   等今天追過 12/11 之後閘門開始擋，12/11 那筆幽靈 PPI 就自己回到日曆上，
+   當日分數重複計算、回測多算一筆，而那一天根本沒有 PPI。
+   判準改成看**來源**：`gen` 的筆每次載入都由 buildBaseline 重算，它不是誰記錄下來的事實；
+   events.json／curated.json 進來的筆（不帶 gen）在過去依然受保護——10b(4) 守的就是那一半，
+   這一組要確保新條件沒有擴大到人工紀錄上去。 */
+{
+  const base = T.getEVENTS();
+  const E = (date, est, extra) => Object.assign(
+    { date, title: "測試 幽靈", kind: "N", cat: "earn2", t: "AMC", est,
+      note: "", checks: [], src: "" }, extra || {});
+  const G = (date, est, extra) => E(date, est, Object.assign({ gen: true }, extra || {}));
+  const got = () => T.getEVENTS().filter((e) => e.title === "測試 幽靈")
+    .map((e) => e.date).sort().join(",");
+
+  /* (1) 規則引擎產生的每一筆都要帶 gen。少了這個標記，下面每一條都退回舊行為。 */
+  const bl = T.buildBaseline(2026, 2026);
+  ok("36 規則引擎有產出事件", bl.length > 0, String(bl.length));
+  ok("36 規則引擎產生的每一筆都帶 gen", bl.every((e) => e.gen === true),
+    String(bl.filter((e) => !e.gen).length) + " 筆沒帶");
+
+  /* (2) 更正層（events.json／curated.json）進來的筆不准帶 gen——
+         它們是記錄下來的事實，在過去必須受保護。 */
+  T.setEVENTS([]);
+  T.mergeRemote([E(D(5), false), E(D(-5), true)]);
+  ok("36 更正層進來的筆都不帶 gen",
+    T.getEVENTS().filter((e) => e.title === "測試 幽靈").every((e) => !e.gen));
+
+  /* (3) 核心案例：過去的規則引擎推算日，被一個還沒到的官方確認日取代。
+         這就是 PPI 12/11（gen est）對 12/15（確認）那一對。 */
+  T.setEVENTS([G(D(-2), true, { note: "規則引擎推的" })]);
+  T.mergeRemote([E(D(2), false, { note: "官方公告的" })]);
+  eq("36 過去的規則引擎推算日被確認的更正下架", got(), D(2));
+
+  /* (4) 確認日已經過去的那一對也要下架——否則修正只在「正確日期還沒到」的那幾天有效，
+         等正確日期也變成過去，幽靈又長回來。 */
+  T.setEVENTS([G(D(-9), true)]);
+  T.mergeRemote([E(D(-5), false)]);
+  eq("36 正確日期也過去了，幽靈仍然不准留著", got(), D(-5));
+
+  /* (5) 反面：不帶 gen 的過去推算日依然受保護。這是 10b(4) 的行為，
+         新條件不准擴大到人工記錄的筆上去。 */
+  T.setEVENTS([E(D(-9), true, { note: "人工記錄的" })]);
+  T.mergeRemote([E(D(-5), false, { note: "更正" })]);
+  eq("36 人工記錄的過去推算日不受這一條影響（10b(4)）", got(), [D(-9), D(-5)].sort().join(","));
+
+  /* (6) gen 但已確認的筆（同名同日被 curated 確認過，est 被清掉）不是推算值，
+         一個 est 的猜測蓋不掉它。 */
+  T.setEVENTS([G(D(-5), false, { note: "規則引擎推的、已被確認" })]);
+  T.mergeRemote([E(D(-2), true, { note: "猜的" })]);
+  eq("36 gen 但已確認的過去日期，猜測日蓋不掉", got(), [D(-5), D(-2)].sort().join(","));
+
+  /* (7) 週期性事件不准被連坐：gen est 每 7 天一筆時，確認一筆只下架最接近的那一筆。
+         初領失業金 11/19（真的有）與 11/25（感恩節提前）就是這種相鄰兩筆都為真的情形，
+         所以這一條故意不要求把 ±10 天內的 gen est 全部掃掉。 */
+  T.setEVENTS([G(D(-16), true), G(D(-9), true), G(D(-2), true)]);
+  T.mergeRemote([E(D(-8), false)]);
+  eq("36 週期性的 gen est 只下架最接近的一筆",
+    got(), [D(-16), D(-8), D(-2)].sort().join(","));
+
+  T.setEVENTS(base);
 }
 
 /* ── 報告 ── */
