@@ -1,6 +1,10 @@
 [
  {
   "date": "2026-12-14",
+  "text": "daily：更新定價 4 筆（MU／ECB／BOJ／PCE 維持既有 pxd 不變）、新增事件 0 筆、修正 2 筆（PPI 2027-01-13→01-14 修正為 BLS 官方日期；ASML 財報 2027-01-13→01-27，第三方日曆，est 仍 true）、清理 2 筆（priced.json 移除已過期的 Oracle 財報；curated.json 移除逾 60 天的零售銷售 2026-10-15）。IBKR 連接器 market-data／帳戶側連續故障第 53 天（whats_new 正常）。ASML 更正因跟規則引擎推算日差 14 天、超過 mergeRemote 的 ±10 天窗口，2027-01-13 的假事件仍會留在日曆上且 score()=45 剛好卡在門檻，已記進 backlog 與 daily.md 供後續追蹤。"
+ },
+ {
+  "date": "2026-12-14",
   "text": "review：複盤 4 筆（Costco FY2027Q1財報、nScale暫停西維吉尼亞廠區+輝達10-Q風險揭露headline、台積電11月營收、尼坦雅胡遭罷黜headline），政府撥款期限（12/11 19:00 ET）因吸收日12/14美股尚未收盤延後到下一趟。重點歸因：12/11台股-5.31%查證為Bernstein Q4步調疑慮+AI資本支出信心系列confound，與同日地緣政治headline查無因果關聯，兩筆分開記錄。"
  },
  {
