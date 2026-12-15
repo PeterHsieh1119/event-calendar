@@ -1,5 +1,9 @@
 [
  {
+  "date": "2026-12-15",
+  "text": "review：複盤 1 筆（JOLTS 職缺，date 沿用日曆顯示的 12/8 以綁定校準，內容為官方真正公布日 2026-12-01 的 10 月數據；規則引擎推算連續第二個月錯 7 天，已回報 daily/weekly 補 curated.json 覆蓋成 12/1）。政府撥款期限（12/11）與 Oracle 財報（12/14 AMC）因吸收日的美股收盤資料尚未就緒（px.json 未更新到 12/14、WebSearch 未索引當天收盤），繼續延後到下一趟。"
+ },
+ {
   "date": "2026-12-14",
   "text": "daily：更新定價 4 筆（MU／ECB／BOJ／PCE 維持既有 pxd 不變）、新增事件 0 筆、修正 2 筆（PPI 2027-01-13→01-14 修正為 BLS 官方日期；ASML 財報 2027-01-13→01-27，第三方日曆，est 仍 true）、清理 2 筆（priced.json 移除已過期的 Oracle 財報；curated.json 移除逾 60 天的零售銷售 2026-10-15）。IBKR 連接器 market-data／帳戶側連續故障第 53 天（whats_new 正常）。ASML 更正因跟規則引擎推算日差 14 天、超過 mergeRemote 的 ±10 天窗口，2027-01-13 的假事件仍會留在日曆上且 score()=45 剛好卡在門檻，已記進 backlog 與 daily.md 供後續追蹤。"
  },
