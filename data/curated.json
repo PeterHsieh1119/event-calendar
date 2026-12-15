@@ -555,11 +555,11 @@
    "date": "2026-12-17",
    "kind": "R",
    "cat": "tariff",
-   "t": "10:00",
+   "t": "09:00",
    "est": true,
    "title": "商務部長 Lutnick 參議院銀行委員會聽證（輝達晶片轉運中國、出口管制）",
-   "note": "【怎麼進來的】每週前瞻掃描（任務一）。中文週前瞻提到「晶片出口管制接受國會檢視、商務部長將出席參議院聽證」，日曆上沒有，回頭用英文查到確切日期。【事件】美國商務部長 Howard Lutnick 將於 12/17 出席參議院銀行委員會（Senate Banking Committee），就輝達晶片是否被轉運到中國、以及出口管制執行上的漏洞作證。來龍去脈：他原先排定 12/10 出席但臨時退出，委員會主席 Tim Scott 揚言發傳票，12/02 他改口「沒有什麼要隱瞞」並同意 12/17 公開作證。同一段時間另有兩條相關發展：Punchbowl 報導他私下要共和黨參議員把責任推給財長 Bessent（商務部否認），以及他公開表示晶片轉運案還會有更多起訴。【cat 為什麼是 tariff】這一格的 label 是「關稅／出口管制」（B=40、w 吃 vol .25、ch 以 erp .70 與 eps −.45 為主），正好是出口管制聽證的傳導形狀：它不改變本季現金流，改的是「對中國的 AI 晶片生意還能做多久」這個折現在股價裡的政策風險，而輝達與整條 AI 供應鏈（含費半、台積電）是直接受體。kind 標 R。【為什麼值得記】12/17 本來已經很擠（美光財報盤後、Nike 財報盤後、台灣央行、ECB、初領失業金），再疊一個對費半有直接作用的政策事件——複盤時如果不知道這一筆在同一天，很容易把當天費半的變動整筆歸給美光。這正是 _shared.md 一之四在講的事。【老實說清楚，所以標 est】兩件事沒確認：一是形式仍有雜音，多數媒體（CNBC、The Hill、華盛頓時報、Benzinga）寫公開聽證、商務部也證實改為公開，但有一個整理站寫成閉門具結訪談；二是開始時間查不到，t 填 10:00 是參議院銀行委員會的慣例時段，不是公告值。兩者都不確定，所以整筆標 est: true，不要讓它看起來像已確認的排程。",
-   "src": "CNBC『Lutnick says he's OK with public Senate hearing on Dec. 17』2026-12-02（第三級，WebSearch 摘要，未讀原文）／The Hill『Lutnick says he \"has nothing to hide\", agrees to public hearing』（第三級）／華盛頓時報 2026-12-02『Lutnick to speak to senators about Nvidia and chip exports in mid-December』（第三級）／Benzinga 2026-12（第三級）四方對 12/17 這個日期交叉一致、數字與句子不同不是同一份通稿；形式有歧異（casrai.org 寫具結訪談）；開始時間無任何來源，10:00 為委員會慣例推定"
+   "note": "【怎麼進來的】每週前瞻掃描（任務一）。中文週前瞻提到「晶片出口管制接受國會檢視、商務部長將出席參議院聽證」，日曆上沒有，回頭用英文查到確切日期。【事件】美國商務部長 Howard Lutnick 將於 12/17 出席參議院銀行委員會（Senate Banking Committee），就輝達晶片是否被轉運到中國、以及出口管制執行上的漏洞作證。來龍去脈：他原先排定 12/10 出席但臨時退出，委員會主席 Tim Scott 揚言發傳票，12/02 他改口「沒有什麼要隱瞞」並同意 12/17 公開作證。同一段時間另有兩條相關發展：Punchbowl 報導他私下要共和黨參議員把責任推給財長 Bessent（商務部否認），以及他公開表示晶片轉運案還會有更多起訴。【cat 為什麼是 tariff】這一格的 label 是「關稅／出口管制」（B=40、w 吃 vol .25、ch 以 erp .70 與 eps −.45 為主），正好是出口管制聽證的傳導形狀：它不改變本季現金流，改的是「對中國的 AI 晶片生意還能做多久」這個折現在股價裡的政策風險，而輝達與整條 AI 供應鏈（含費半、台積電）是直接受體。kind 標 R。【為什麼值得記】12/17 本來已經很擠（美光財報盤後、Nike 財報盤後、台灣央行、ECB、初領失業金），再疊一個對費半有直接作用的政策事件——複盤時如果不知道這一筆在同一天，很容易把當天費半的變動整筆歸給美光。這正是 _shared.md 一之四在講的事。【12-15 當日校正：時間已確認】參議院銀行委員會官網（banking.senate.gov，第一級，透過 WebSearch 摘要兩次交叉確認，未直接 WebFetch 讀原文——該網域屬於這個環境連不出去的清單）：這場聽證正式名稱「Oversight of U.S. Export Controls」，排定 12/17（週四）**09:00**、地點 Hart Senate Office Building Room 216，跟原本用委員會慣例時段推定的 10:00 不同，已更正。委員會官網本身沒有列出證人名單，Lutnick 會出席是其他媒體（非官方頁）的轉述，所以出席與形式（公開聽證 vs 閉門具結）這兩件事仍未被官方頁面直接證實，繼續保留 est: true，只更正了時間欄位。",
+   "src": "日期與時間：參議院銀行委員會官網 banking.senate.gov『Oversight of U.S. Export Controls』（第一級，WebSearch 摘要兩次交叉確認，09:00 ET，Hart 216，未直接讀原文）／CNBC『Lutnick says he's OK with public Senate hearing on Dec. 17』2026-12-02（第三級，WebSearch 摘要，未讀原文）／The Hill『Lutnick says he \"has nothing to hide\", agrees to public hearing』（第三級）／華盛頓時報 2026-12-02『Lutnick to speak to senators about Nvidia and chip exports in mid-December』（第三級）／Benzinga 2026-12（第三級）四方對 12/17 這個日期交叉一致、數字與句子不同不是同一份通稿；形式有歧異（casrai.org 寫具結訪談）、證人名單官方頁未列出，兩者仍未確認"
   },
   {
    "date": "2026-12-17",

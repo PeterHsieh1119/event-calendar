@@ -1,6 +1,10 @@
 [
  {
   "date": "2026-12-15",
+  "text": "intraday：日期核對（今天起未來三個交易日）皆與第一級來源對得上，Lutnick 聽證（12/17）的 t 由推定 10:00 更正為官方 09:00（banking.senate.gov，形式與證人名單仍未確認，est 維持 true）；今天 PPI（08:30 ET）剛公布，WebSearch 查不到實際數字（可能尚未被索引），priced.json 本來就沒收這筆，不受影響；今天無可辨識的突發 headline 事件；MU／ECB／BOJ 近身定價維持今早 daily 的結果不變。"
+ },
+ {
+  "date": "2026-12-15",
   "text": "review：複盤 1 筆（JOLTS 職缺，date 沿用日曆顯示的 12/8 以綁定校準，內容為官方真正公布日 2026-12-01 的 10 月數據；規則引擎推算連續第二個月錯 7 天，已回報 daily/weekly 補 curated.json 覆蓋成 12/1）。政府撥款期限（12/11）與 Oracle 財報（12/14 AMC）因吸收日的美股收盤資料尚未就緒（px.json 未更新到 12/14、WebSearch 未索引當天收盤），繼續延後到下一趟。"
  },
  {
