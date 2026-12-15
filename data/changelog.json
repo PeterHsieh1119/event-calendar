@@ -1,6 +1,10 @@
 [
  {
   "date": "2026-12-15",
+  "text": "daily：更新定價 4 筆（MU 補上 cons／metrics、ECB／BOJ／PCE 重查，BOJ pxd 0.70→0.73）、新增事件 0 筆、修正 0 筆（清理 2 筆過期 headline）。"
+ },
+ {
+  "date": "2026-12-15",
   "text": "intraday：日期核對（今天起未來三個交易日）皆與第一級來源對得上，Lutnick 聽證（12/17）的 t 由推定 10:00 更正為官方 09:00（banking.senate.gov，形式與證人名單仍未確認，est 維持 true）；今天 PPI（08:30 ET）剛公布，WebSearch 查不到實際數字（可能尚未被索引），priced.json 本來就沒收這筆，不受影響；今天無可辨識的突發 headline 事件；MU／ECB／BOJ 近身定價維持今早 daily 的結果不變。"
  },
  {
