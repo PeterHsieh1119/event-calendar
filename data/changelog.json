@@ -1,6 +1,10 @@
 [
  {
   "date": "2026-12-17",
+  "text": "daily：更新定價 2 筆（BOJ、PCE 重查）、新增事件 0 筆、移除過期 1 筆（MU 財報已過 12/17 AMC）"
+ },
+ {
+  "date": "2026-12-17",
   "text": "intraday：ECB 利率決議（08:15 ET）公布時間已過，從 priced.json 移除過期 pxd 估計；日期核對與 BOJ pxd 複核均無變動"
  },
  {
