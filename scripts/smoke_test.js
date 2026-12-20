@@ -1876,6 +1876,85 @@ catKeys.forEach((k) => {
   T.setEVENTS(base);
 }
 
+/* ═══ 第 37 組 · data/catmap.json：標題→cat 的只增不刪對照表（2026-12-20 新增） ═══
+   為什麼有這一組：curated.json 的過期清理會移除超過 60 天的事件，而 reviews.json 依規定
+   沒有 cat 欄位（使用者累積的紀錄，不准動）。事件一被清掉，那筆複盤就再也配不上任何類型、
+   永久掉出校準樣本——實測 11-22 的 15 筆 → 12-06 的 30 筆 → 12-13 的 34 筆 → 12-20 的 38 筆，
+   每週約 +4 筆，而且掉出去就回不來。catmap 趁事件還在日曆上的時候把對照存下來。
+   這一組守三件事：(a) 檔案在、結構對；(b) 回填的樣本不准繞過第 35 組那兩道剔除關卡，
+   尤其是「同一吸收日上有基準敏感度更高的別的事件」那一關——讓回填的筆進來、卻讓擋它的
+   關卡看不到同一天的其他事件，等於偷偷放寬了那一關；(c) 這一份只增不刪。
+   把 catmap 那段退掉，或把 absorbIndex 的回填拿掉，這一組會紅。 */
+{
+  const readOr = (f) => {
+    try { return fs.readFileSync(path.join(ROOT, f), "utf8"); } catch (e) { return null; }
+  };
+  const cmRaw = readOr("data/catmap.json");
+  const cal2 = readOr("scripts/calibrate.js");
+  ok("37 data/catmap.json 存在（calibrate.js 跑過並 commit 了）", cmRaw !== null);
+  if (cmRaw === null || cal2 === null) {
+    console.log("  （37 其餘斷言跳過：缺檔）");
+  } else {
+  let cm = null;
+  try { cm = JSON.parse(cmRaw); } catch (e) {}
+  ok("37 catmap.json 是合法 JSON", cm !== null);
+  if (cm) {
+    const CATS = Object.keys(T.CAT);
+    const entries = Object.entries(cm.map || {});
+    ok("37 catmap.json 有 map 物件且至少一筆", entries.length > 0);
+    ok("37 catmap.json 有 generated 與 note（說明為什麼不准刪 key）",
+      typeof cm.generated === "string" && /只增不刪/.test(cm.note || ""));
+    ok("37 catmap 每一筆都有合法的 cat",
+      entries.every(([, v]) => v && typeof v.cat === "string" && CATS.includes(v.cat)));
+    ok("37 catmap 每一筆都有 dates 陣列、而且日期格式正確",
+      entries.every(([, v]) => Array.isArray(v.dates) && v.dates.length > 0
+        && v.dates.every((d) => /^\d{4}-\d{2}-\d{2}$/.test(d))));
+    ok("37 catmap 的 dates 沒有重複值",
+      entries.every(([, v]) => new Set(v.dates).size === v.dates.length));
+    /* title→cat 必須維持一對一，否則用標題當 key 會配錯類型。 */
+    ok("37 catmap 的 key 沒有重複（title→cat 一對一）",
+      new Set(entries.map(([k]) => k)).size === entries.length);
+    /* 當下日曆上的事件必須都已經寫進去了——沒寫進去的那些，下一次清理就永久掉出去。 */
+    const live = T.getEVENTS().filter((e) => e.title && e.cat);
+    const missing = live.filter((e) => !cm.map[e.title]);
+    ok("37 當下日曆上每一筆有 cat 的事件都已經記進 catmap（漏記的下次清理就回不來）",
+      missing.length === 0, missing.slice(0, 3).map((e) => e.title).join("／"));
+    /* 日曆上的 cat 與 catmap 記的必須一致，不可以是抄了一份舊的。 */
+    const conflict = live.filter((e) => cm.map[e.title] && cm.map[e.title].cat !== e.cat);
+    ok("37 catmap 記的 cat 跟日曆上現在的 cat 一致（不是一份過期的抄本）",
+      conflict.length === 0, conflict.slice(0, 3).map((e) => e.title).join("／"));
+  }
+  /* (b) 程式碼這一層：回填不准繞過剔除關卡。 */
+  ok("37 calibrate.js 會讀 catmap.json", /readJSON\("catmap\.json"\)/.test(cal2));
+  ok("37 calibrate.js 的 catmap 回填有 ±10 天的日期關卡（不是只比標題）",
+    /CATMAP\.map\[r\.title\][\s\S]{0,400}?dayDiff\(d, r\.date\) <= 10/.test(cal2));
+  ok("37 calibrate.js 把 catmap 裡已不在日曆上的事件也放進 absorbIndex（同日 confound 關卡不准變瞎）",
+    /for \(const \[title, info\] of Object\.entries\(CATMAP\.map\)\)/.test(cal2)
+    && /absorbIndex\.get\(d\)\.push\(\{ title, cat: info\.cat/.test(cal2));
+  /* 只增不刪：不准有 delete，而唯一一處把 map 設成空物件的寫法必須是
+     「檔案壞掉／沒有 map 時」的防呆（同一行帶著 typeof 判斷），不可以是無條件重設。
+     無條件重設等於每週把前面累積的對照全部丟掉，那正是這一份要防的事。 */
+  ok("37 calibrate.js 沒有 delete CATMAP.map 的寫法", !/delete CATMAP\.map/.test(cal2));
+  ok("37 calibrate.js 清空 map 的寫法只有壞檔防呆那一處（不是無條件重設）",
+    (cal2.match(/CATMAP\.map = \{\}/g) || []).length === 1
+    && /typeof CATMAP\.map !== "object"\) CATMAP\.map = \{\};/.test(cal2));
+  ok("37 calibrate.js 把回填的筆數單獨報出來（使用者看得出哪些不是日曆配到的）",
+    /viaCatmapCount/.test(cal2));
+  /* (c) calibration.json 要留下這個數字，而且回填數不可能超過配到的總數。 */
+  const calJ2 = (() => { try { return JSON.parse(readOr("data/calibration.json")); } catch (e) { return null; } })();
+  if (calJ2) {
+    ok("37 calibration.json 記下靠 catmap 回填的筆數",
+      typeof calJ2.viaCatmapCount === "number" && calJ2.viaCatmapCount >= 0);
+    ok("37 回填筆數不超過配到 cat 的總筆數",
+      calJ2.viaCatmapCount <= calJ2.matched + calJ2.unparsable);
+    ok("37 viaCatmap 明細的長度跟計數一致",
+      Array.isArray(calJ2.viaCatmap) && calJ2.viaCatmap.length === calJ2.viaCatmapCount);
+    ok("37 viaCatmap 明細每一筆都有 date／title／合法 cat",
+      (calJ2.viaCatmap || []).every((r) => r.date && r.title && Object.keys(T.CAT).includes(r.cat)));
+  }
+  }
+}
+
 /* ── 報告 ── */
 console.log("");
 if (fails.length) {

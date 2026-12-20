@@ -143,6 +143,29 @@ try {
 } catch (e) {}
 const EVENTS = T.getEVENTS();
 
+/* ── 標題 → cat 的只增不刪對照表（2026-12-20 起）──
+   為什麼要有這一份：curated.json 的過期清理會把超過 60 天的事件移除，而 reviews.json
+   依規定沒有 cat 欄位（那是使用者累積的紀錄，不准動）。事件一被清掉，那一筆複盤就再也
+   配不上任何類型，直接、而且永久地掉出校準樣本。實測這個數字一路在長：
+   11-22 的 15 筆 → 12-06 的 30 筆 → 12-13 的 34 筆 → 12-20 的 38 筆（149 筆複盤的 25.5%），
+   每週約 +4 筆，而且掉出去就回不來。這跟 policy.json／regime.json 的 hist 是同一類風險：
+   **斷掉就補不回來**，所以要趁事件還在日曆上的時候把對照存下來。
+   title → cat 在實測上是一對一的（git 歷史裡 73 個標題沒有任何一個對到兩種 cat），
+   所以用標題當 key 是安全的。 */
+let CATMAP = { map: {} };
+try { CATMAP = readJSON("catmap.json"); } catch (e) { CATMAP = { map: {} }; }
+if (!CATMAP.map || typeof CATMAP.map !== "object") CATMAP.map = {};
+/* 把當下日曆上的事件寫進去（只增不刪：既有的 key 一個都不移除）。 */
+for (const e of EVENTS) {
+  if (!e.title || !e.cat) continue;
+  const cur = CATMAP.map[e.title] || { cat: e.cat, t: e.t || "", dates: [] };
+  cur.cat = e.cat;
+  if (e.t) cur.t = e.t;
+  if (e.date && !cur.dates.includes(e.date)) cur.dates.push(e.date);
+  cur.dates.sort();
+  CATMAP.map[e.title] = cur;
+}
+
 const rv = readJSON("reviews.json");
 const REVIEWS = Array.isArray(rv) ? rv : rv.items;
 const px = readJSON("px.json");
@@ -176,6 +199,21 @@ for (const e of EVENTS) {
   if (!absorbIndex.has(d)) absorbIndex.set(d, []);
   absorbIndex.get(d).push({ title: e.title, cat: e.cat, B: (T.CAT[e.cat] || {}).B || 0 });
 }
+/* catmap 裡有、但已經不在日曆上的事件，也要進同一個索引。
+   不補這一段的話，5b 那一關（同一吸收日上有基準敏感度更高的別的事件就剔除）對被清理過的
+   日子會是瞎的——而那一關正是擋住 claims 把 B 從 16 推到 48 的那一關。
+   讓回填的樣本進來、卻讓擋它的關卡看不到同一天的其他事件，等於偷偷放寬了那一關。
+   t 用最後一次看到的值（絕大多數事件的 t 不會變），所以 AMC 這種隔日吸收仍然算得對。 */
+const liveKey = new Set(EVENTS.map((e) => e.title + "\u0000" + e.date));
+for (const [title, info] of Object.entries(CATMAP.map)) {
+  for (const date of info.dates || []) {
+    if (liveKey.has(title + "\u0000" + date)) continue;
+    const d = absorbDay(date, { t: info.t, date });
+    if (!d) continue;
+    if (!absorbIndex.has(d)) absorbIndex.set(d, []);
+    absorbIndex.get(d).push({ title, cat: info.cat, B: (T.CAT[info.cat] || {}).B || 0 });
+  }
+}
 /* 同一個吸收日上，有沒有別的事件的基準敏感度比這一筆高。 */
 function biggerSameDay(day, title, B) {
   const list = absorbIndex.get(day) || [];
@@ -190,13 +228,28 @@ function biggerSameDay(day, title, B) {
 /* ── 配對：複盤 → 日曆事件 → cat ── */
 const byCat = {};
 const unmatched = [];
+const viaCatmap = [];
 let noNumbers = 0;
 for (const r of REVIEWS) {
   const cands = EVENTS.filter((e) => e.title === r.title && dayDiff(e.date, r.date) <= 10);
-  if (!cands.length) { unmatched.push({ date: r.date, title: r.title }); continue; }
-  cands.sort((a, b) => dayDiff(a.date, r.date) - dayDiff(b.date, r.date));
-  const ev = cands[0];
+  let ev = null, fromMap = false;
+  if (cands.length) {
+    cands.sort((a, b) => dayDiff(a.date, r.date) - dayDiff(b.date, r.date));
+    ev = cands[0];
+  } else {
+    /* 日曆上配不到：回頭查 catmap。事件可能已經被過期清理移除，但只要它當時在日曆上
+       出現過，這一份就記得它屬於哪一類。日期一樣要在 ±10 天內（跟更正層認定「同一件事」
+       同一條規則），不是只比標題——只比標題會把同名但隔了好幾個月的另一次公布也算進來。 */
+    const info = CATMAP.map[r.title];
+    if (info && info.cat && (info.dates || []).some((d) => dayDiff(d, r.date) <= 10)) {
+      const near = info.dates.slice().sort((a, b) => dayDiff(a, r.date) - dayDiff(b, r.date))[0];
+      ev = { title: r.title, cat: info.cat, date: near, t: info.t };
+      fromMap = true;
+    }
+  }
+  if (!ev) { unmatched.push({ date: r.date, title: r.title }); continue; }
   if (!ev.cat) { unmatched.push({ date: r.date, title: r.title }); continue; }
+  if (fromMap) viaCatmap.push({ date: r.date, title: r.title, cat: ev.cat });
   const sigma = num(r.sigma);
   const mag = T.reactionMag(r);
   const ndx = num(r.ndx);
@@ -288,6 +341,8 @@ const out = {
   matched: REVIEWS.length - unmatched.length - noNumbers,
   unmatchedCat: unmatched.length,
   unparsable: noNumbers,
+  viaCatmapCount: viaCatmap.length,
+  viaCatmap,
   skipAlways: Object.keys(SKIP).sort(),
   rows,
   unmatched,
@@ -297,10 +352,13 @@ const out = {
 console.log("複盤總筆數 " + out.reviewsTotal
   + "｜配到 cat 且數字可解析 " + out.matched
   + "｜對不上任何 cat " + out.unmatchedCat
-  + "｜數字解析不出來 " + out.unparsable);
+  + "｜數字解析不出來 " + out.unparsable
+  + "｜其中靠 catmap 回填 " + out.viaCatmapCount);
 console.log("");
 console.log("對不上 cat 的那一批是 curated.json 過期清理造成的：複盤紀錄沒有 cat 欄位，");
 console.log("事件被清掉之後就再也配不上任何類型，直接掉出校準樣本。這個數字每週都要看。");
+console.log("data/catmap.json（只增不刪）記下事件還在日曆上時的 title→cat，清理之後仍配得到；");
+console.log("它只救得回「它開始記錄之後」被清掉的那些，更早掉出去的補不回來。");
 console.log("");
 const pad = (s, n) => String(s).padEnd(n);
 const lpad = (s, n) => String(s).padStart(n);
@@ -335,6 +393,17 @@ if (!elig.length) {
 if (!DRY) {
   fs.writeFileSync(path.join(ROOT, "data/calibration.json"),
     JSON.stringify(out, null, 1) + "\n");
+  CATMAP.generated = out.generated;
+  CATMAP.note = "標題 → cat 的只增不刪對照表，由 scripts/calibrate.js 每週寫入。"
+    + "curated.json 的過期清理會移除超過 60 天的事件，而 reviews.json 沒有 cat 欄位，"
+    + "事件一被清掉那筆複盤就永久掉出校準樣本（11-22 的 15 筆 → 12-20 的 38 筆，每週約 +4）。"
+    + "跟 policy.json／regime.json 的 hist 同一類：斷掉就補不回來。"
+    + "dates 是這個標題出現過的日期（供同吸收日 confound 比對），t 是最後一次看到的時間欄位。"
+    + "key 一個都不准刪。";
+  CATMAP.map = Object.fromEntries(Object.entries(CATMAP.map).sort((a, b) => (a[0] < b[0] ? -1 : 1)));
+  fs.writeFileSync(path.join(ROOT, "data/catmap.json"),
+    JSON.stringify(CATMAP, null, 1) + "\n");
   console.log("");
-  console.log("已寫入 data/calibration.json");
+  console.log("已寫入 data/calibration.json 與 data/catmap.json（"
+    + Object.keys(CATMAP.map).length + " 個標題）");
 }

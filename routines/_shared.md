@@ -165,8 +165,16 @@
 | `data/curated.json` | 每日 07:00、當日校正、每週 | 新事件與日期更正 |
 | `data/priced.json` | 每日 07:00、當日校正 | 已定價程度 pxd、分子端的隱含變動 em／emBase |
 | `data/reviews.json` | 盤後複盤 | 複盤結果，校正的輸入 |
-| `data/regime.json` | 每週 | 五格環境設定 |
+| `data/regime.json` | 每週 | 五格環境設定（含逐週 `hist`，只能往後加）|
+| `data/backtest.json` | 每週（`scripts/backtest.js`）| 回測結果。**不要手改**，要改的是那支腳本 |
+| `data/calibration.json` | 每週（`scripts/calibrate.js`）| 校準表。**不要手改**，要改的是那支腳本 |
+| `data/catmap.json` | 每週（`scripts/calibrate.js`）| 標題 → cat 的對照表。**只能往後加、不要手改、絕對不要刪 key**（見下）|
 | `data/changelog.json` | 全部 | 每次改動一行紀錄 |
+
+`catmap.json` 為什麼不能刪 key：`curated.json` 的過期清理會移除超過 60 天的事件，而 `reviews.json`
+沒有 `cat` 欄位，事件一被清掉那筆複盤就永久掉出校準樣本（2026-11-22 的 15 筆長到 12-20 的 38 筆）。
+這一份趁事件還在日曆上時把對照存下來，跟 `policy.json`／`regime.json` 的 `hist` 同一類：
+**斷掉就補不回來。**
 
 只動自己那一欄。動到別人的檔案就是 bug，不是好意。
 
