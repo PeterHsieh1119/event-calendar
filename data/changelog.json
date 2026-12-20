@@ -1,6 +1,10 @@
 [
  {
   "date": "2026-12-20",
+  "text": "daily：priced.json 移除已過期 1 筆（BOJ，12/18 已過去）、PCE 重查 pxd 維持 0.35 不變；curated.json 清理 5 筆逾 60 天過期（NFLX／TSLA／GTC Berlin／Meta／LRCX 財報）；新增事件 0 筆（14/30 天窗口與台灣端排程皆無變動，ASML／JPM／TSMC 等既有 est:true 財報無新資訊）；優化：daily.md 補一條週末不算缺口的規矩"
+ },
+ {
+  "date": "2026-12-20",
   "text": "weekly：補 12/16 晶片出口歸因缺口與 JPM Q4 兩筆事件、環境 vol 由 0 調到 0.4（VIX 一年百分位 85.7→47.8）、新增只增不刪的 data/catmap.json 讓過期清理不再靜默吃掉校準樣本（對不上 cat 38→30）"
  },
  {
