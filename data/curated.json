@@ -1,6 +1,16 @@
 {
- "generated": "2026-12-20T23:04:00Z",
+ "generated": "2026-12-21T23:05:36Z",
  "items": [
+  {
+   "date": "2027-01-15",
+   "kind": "N",
+   "cat": "retail",
+   "title": "零售銷售",
+   "est": false,
+   "t": "08:30",
+   "note": "日期更正：規則引擎用固定月度間隔把 12 月零售銷售（對應 11 月數據的下一個月）推算在 2027-01-19（二），但兩個獨立第三方財經日曆（financecalendar.com、econfeed.io，皆引用 Census Bureau 官方發布排程）一致指向 2027-01-15（五）美東 08:30，差 4 天。跟 12/16 那次同一類「規則引擎固定間隔跟 Census 實際排程脫鉤」的錯誤，這次在第二步 30 天窗口查核時提早抓到，事件本身還沒進 14 天窗口。JPM／台積電／INTC 財報同批查核皆與第三方日曆一致（JPM／TSMC 01/14、INTC 01/21，WSH／days.to 標 inferred 但跟規則引擎日期相符），未發現需要更正的財報日。",
+   "src": "financecalendar.com「US Retail Sales: December 2026 · Advance estimate — Friday, 15 January 2027」、econfeed.io 引用 Census 官方排程，皆第三級，WebSearch 摘要，census.gov 原文在此環境連不出去"
+  },
   {
    "date": "2026-10-28",
    "kind": "N",

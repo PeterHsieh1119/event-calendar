@@ -1,6 +1,10 @@
 [
  {
   "date": "2026-12-21",
+  "text": "daily：priced.json PCE 重查 pxd 維持 0.35 不變（cumBp 20.67bp，effr 上修0.57bp屬合理重估）；curated.json 新增 1 筆更正（零售銷售規則引擎推算 2027-01-19，Census 官方排程實際 2027-01-15，差4天）；JPM／TSMC／INTC 財報日期查核與第三方日曆一致、無需更正；優化：daily.md 補一條 px.json 商品期貨比股票新幾天時先查星期幾、不要當斷更"
+ },
+ {
+  "date": "2026-12-21",
   "text": "review：複盤 5 筆（中國晶片出口消息 12/16、MU／NKE財報、台灣央行、日本央行 12/17-18），pxd 檢討：MU(0.5)低估guidance意外、BOJ(0.73)估得準，NKE／台灣央行／晶片出口消息三筆無事前pxd可查"
  },
  {
