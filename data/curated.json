@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T23:05:36Z",
+ "generated": "2026-12-22T23:07:39Z",
  "items": [
   {
    "date": "2027-01-15",
@@ -626,10 +626,10 @@
    "kind": "N",
    "cat": "earn1",
    "t": "BMO",
-   "est": true,
+   "est": false,
    "title": "JPM 財報（Q4，美國大型銀行財報季開場）",
-   "note": "【怎麼進來的】每週前瞻掃描（任務一），補接下來 4 週的大事。JPM 不在 `index.html` 的 `WATCH` 清單裡，規則引擎不生成它；本檔 2026-10-13 那一筆 Q3 是上一季手動補的（已被 60 天過期清理移除），這一季要再補一次。\n\n【事件】摩根大通 2026 會計年度第四季財報，預定 2027-01-14（週四）盤前發布。它是美國大型銀行財報季的開場，同一天前後花旗、富國、高盛通常接著公布。\n\n【為什麼標 est: true】三個第三級彙整站都給 2027-01-14，但**沒有任何一個第一級來源確認**：摩根大通官網 2026-03 的新聞稿只列出 2027 各季的電話會議日期（最早是 2027 年第一季的 4/13），沒有列到 2027-01 這一場 Q4 2026 的財報日。依 _shared.md 第七節，日期不確定一律 `est: true`，不為了看起來完整而標成確認。\n\n【t 為什麼是 BMO】來源之間有衝突：一個寫盤前、一個寫盤後。JPM 歷來在美東早上約 06:45 發布財報，盤前這個說法對得上慣例，所以填 BMO，並在此註明衝突（_shared.md 第五節）。\n\n【cat 為什麼是 earn1】沿用 10-13 那一筆 Q3 的判定：JPM 不是那斯達克 100 的成分股（它在紐交所），對 QQQ 的權重貢獻是零，earn2 的權重會高估它。它的價值不在對指數的單日作用，而在於它是**分子端的信用與消費動能讀數**——放款成長、淨利差、消費者打銷呆帳率，是 12/04 非農轉負（−6,000）之後少數能從民間端回答「勞動市場與消費到底有沒有在壞」的資料。\n\n【不寫進數值欄位】搜尋摘要給了共識 EPS 5.86 美元、營收 510.7 億美元，但只有單一來源、而且沒有寫明是幾家機構的調查中位數，依 _shared.md 六之一第 9 點不抄進 metrics；要用共識的話由 priced.json 接近公布日時另外查。\n\n【同日 confound】2027-01-14 同一天還有 PPI（08:30）與台積電 Q4 法說（TPE:14:00，規則引擎從 anchor 推算、帶 est）。三筆撞在一起，複盤時要分開。",
-   "src": "日期：finviz『JPMorganChase updates 2027 earnings release date information』與 bullstory.io、arincen.com 三個彙整站同列 2027-01-14（第三級，WebSearch 摘要，未讀原文）。**官方未確認**：jpmorganchase.com/ir 2026-03 的新聞稿『JPMorganChase Announces Conference Calls to Review First/Second/Third/Fourth Quarter 2027 Earnings』只列 2027 各季（第一季為 2027-04-13 起），沒有列出 2027-01 的 Q4 2026 財報日（第一級，搜尋摘要，該網域連不出去）。**衝突註記**（_shared.md 第五節）：兩個來源對盤前／盤後說法不一致，依 JPM 歷來約美東 06:45 發布的慣例採 BMO。共識 EPS 5.86／營收 510.7 億為單一第三級來源，未採用進數值欄位。"
+   "note": "【怎麼進來的】每週前瞻掃描（任務一），補接下來 4 週的大事。JPM 不在 `index.html` 的 `WATCH` 清單裡，規則引擎不生成它；本檔 2026-10-13 那一筆 Q3 是上一季手動補的（已被 60 天過期清理移除），這一季要再補一次。\n\n【事件】摩根大通 2026 會計年度第四季財報，預定 2027-01-14（週四）盤前發布。它是美國大型銀行財報季的開場，同一天前後花旗、富國、高盛通常接著公布。\n\n【12-23 更正為 est:false】今天查到 JPMorganChase 投資人關係官方新聞稿（Business Wire 轉載，日期 2026-12-18）正式公布：2026 Q4／全年財報電話會議訂於 2027-01-14（週四）美東 08:30，財報本身約 07:00 美東發布——日期與原本 est:true 推算一致，只是現在有第一級來源確認，改成 est:false。原本『三個第三級彙整站都給 2027-01-14，但沒有任何一個第一級來源確認』的落差已經解決。\n\n【t 為什麼是 BMO】來源之間有衝突：一個寫盤前、一個寫盤後。JPM 歷來在美東早上約 06:45 發布財報，盤前這個說法對得上慣例，所以填 BMO，並在此註明衝突（_shared.md 第五節）。\n\n【cat 為什麼是 earn1】沿用 10-13 那一筆 Q3 的判定：JPM 不是那斯達克 100 的成分股（它在紐交所），對 QQQ 的權重貢獻是零，earn2 的權重會高估它。它的價值不在對指數的單日作用，而在於它是**分子端的信用與消費動能讀數**——放款成長、淨利差、消費者打銷呆帳率，是 12/04 非農轉負（−6,000）之後少數能從民間端回答「勞動市場與消費到底有沒有在壞」的資料。\n\n【不寫進數值欄位】搜尋摘要給了共識 EPS 5.86 美元、營收 510.7 億美元，但只有單一來源、而且沒有寫明是幾家機構的調查中位數，依 _shared.md 六之一第 9 點不抄進 metrics；要用共識的話由 priced.json 接近公布日時另外查。\n\n【同日 confound】2027-01-14 同一天還有 PPI（08:30）與台積電 Q4 法說（TPE:14:00，規則引擎從 anchor 推算、帶 est）。三筆撞在一起，複盤時要分開。",
+   "src": "日期：finviz『JPMorganChase updates 2027 earnings release date information』與 bullstory.io、arincen.com 三個彙整站同列 2027-01-14（第三級，WebSearch 摘要，未讀原文）。**官方未確認**：jpmorganchase.com/ir 2026-03 的新聞稿『JPMorganChase Announces Conference Calls to Review First/Second/Third/Fourth Quarter 2027 Earnings』只列 2027 各季（第一季為 2027-04-13 起），沒有列出 2027-01 的 Q4 2026 財報日（第一級，搜尋摘要，該網域連不出去）。**衝突註記**（_shared.md 第五節）：兩個來源對盤前／盤後說法不一致，依 JPM 歷來約美東 06:45 發布的慣例採 BMO。共識 EPS 5.86／營收 510.7 億為單一第三級來源，未採用進數值欄位。／**12-23 更正**：日期官方確認，JPMorganChase Investor Relations 新聞稿『JPMorganChase to Host Fourth-Quarter and Full-Year 2026 Earnings Call』（Business Wire 轉載，2026-12-18，第一級，WebSearch 摘要，jpmorganchase.com 本身連不出去未讀原文）。"
   },
   {
    "date": "2027-01-14",
@@ -670,6 +670,16 @@
    "t": "TPE:10:00",
    "note": "**檔期異動，這一屆提前到 8 月。** SEMI 在 2026 年這一屆結束後對外宣布，2027 年的 SEMICON Taiwan 移到 8/18–8/20，比慣例的 9 月早了約三週，地點仍是台北南港展覽館；理由是 AI 把攤位、論壇與周邊活動的需求撐爆，2027 的攤位規劃提前一年啟動、6 月就開始預選，歐美廠商還在加碼要空間。2026 這一屆的規模：逾 13 萬人次、來自 65 國、1,300 多家展商、4,300 個攤位，展商數與攤位數都創紀錄。【對日曆的意義】台系供應鏈的年度題材窗口從 9 月往前挪到 8 月：往後跟 8 月下旬的 Jackson Hole 與財報季尾聲重疊，跟 9 月的 FOMC 錯開，所以「9 月上旬有半導體展」這個推法從 2027 起就不能再用。【歸因基準】2026 那一屆展期三天台股合計 −0.85%（見同檔 2026-09-02 那筆的自算數字），展會不是指數級的單日事件；2027 這一筆一樣用這個基準看待，真正要看的是展中釋出的先進封裝與 CoWoS 產能訊息落到哪幾家個股。cat 取 product 的理由同 2026 那筆。",
    "src": "SEMI 宣布 2027 年展期提前至 8 月，經 Focus Taiwan（中央社英文版）2026-09-08、Taipei Times 2026-09-08 報導（第三級，搜尋摘要——focustaiwan.tw 與 semicontaiwan.org 都被 egress proxy 擋下，未讀原文）／2026 屆規模數字同上兩則報導"
+  },
+  {
+   "date": "2027-01-05",
+   "kind": "D",
+   "cat": "ism",
+   "title": "ISM 製造業 PMI",
+   "est": false,
+   "t": "10:00",
+   "note": "日期更正：規則引擎用「每月第一個營業日」推算 2026 年 12 月數據（2027 年 1 月發布）排在 2027-01-01，但 1/1 是元旦聯邦假日，美股休市；node harness 複核窗口時規則引擎實際吐出的是 2027-01-04（週一，已經做過一次假日跳過），但 WebSearch 查到 ISM 自己的 Release Dates 官方頁面（ismworld.org）在涵蓋 2026-09～12 那張表的註腳明寫『The Manufacturing report will be released on January 5th due to ISM holiday』——跟規則引擎目前吐出的 01-04 還是差 1 天，是 ISM 自己內部假期（不是美股或聯邦假日）額外再順延一天，這一層規則引擎的簡單『跳過聯邦假日』邏輯抓不到。跟 2026-12-04 那筆非農／元旦撞期是同一類『規則引擎只會算固定間隔，不檢查假日』的錯，但這次是 ISM 自家行事曆的假期，比聯邦假日更隱蔽。",
+   "src": "ISM Report On Business 官方 Release Dates 頁面（ismworld.org／supply-management-news-and-reports/reports/rob-report-calendar，第一級，WebSearch 摘要命中頁面註腳『released on January 5th due to ISM holiday』，ismworld.org 在這個環境連不出去，未讀原文）。另一個 ismworld.org 頁面同時列出 2027 年 1 月 Manufacturing=週二 1/5、Services=週四 1/7 的對照表，交叉一致。"
   }
  ]
 }
