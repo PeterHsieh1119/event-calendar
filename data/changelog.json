@@ -1,5 +1,9 @@
 [
  {
+  "date": "2026-12-22",
+  "text": "review：複盤 2 筆（12/18 四巫日、12/21 那斯達克100年度成分股調整生效），兩筆都無 priced.json 事前紀錄、退回 quad 類型先驗 0.75，驗證結果皆支持（第四次同類驗證，與 9/18 FTSE、9/21 S&P500、11/30 MSCI 三筆結論一致）；12/21 那筆 QQQ／10Y 當天無資料可查（px.json 停在 12/18、FMP 對該 symbol 拒絕），spx 改用 FMP ^GSPC 自算、sigma 改用 SPX 口徑，ndx／y10 誠實留空並在 memo 註明"
+ },
+ {
   "date": "2026-12-21",
   "text": "daily：priced.json PCE 重查 pxd 維持 0.35 不變（cumBp 20.67bp，effr 上修0.57bp屬合理重估）；curated.json 新增 1 筆更正（零售銷售規則引擎推算 2027-01-19，Census 官方排程實際 2027-01-15，差4天）；JPM／TSMC／INTC 財報日期查核與第三方日曆一致、無需更正；優化：daily.md 補一條 px.json 商品期貨比股票新幾天時先查星期幾、不要當斷更"
  },
