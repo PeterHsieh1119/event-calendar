@@ -1,5 +1,9 @@
 [
  {
+  "date": "2026-12-24",
+  "text": "review：複盤 3 筆（12/21 出口管制法案 headline、12/23 PCE、12/23 Q3 GDP 終值），判讀皆偏向已被定價／零意外，檢討 pxd"
+ },
+ {
   "date": "2026-12-23",
   "text": "daily：priced.json 清掉過期 PCE 筆目（14天窗口內無事件過45分門檻，暫為空），curated.json 新增 1 筆出口管制法案 headline 事件"
  },
