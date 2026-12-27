@@ -1955,6 +1955,135 @@ catKeys.forEach((k) => {
   }
 }
 
+/* ═══ 第 38 組 · curated.json 的顯式 `drop`：下架規則引擎推錯日期的幽靈事件（2026-12-27 新增） ═══
+   為什麼有這一組：mergeRemote 的日期更正只認「同名事件落在 ±10 天內」，但規則引擎的推算日
+   跟真實日期差超過 10 天的情況是真實而且重複發生的——JOLTS（公布落後 5~6 週，推 2026-12-08
+   vs 官方 2027-01-05，差 28 天）、ASML（anchor+91 推 2027-01-13 vs 公司慣例的 1 月底，
+   第三方日曆指向 2027-01-27，差 14 天）。兩筆都在窗口外，於是 curated 的更正下架不掉
+   規則引擎那一筆，日曆上永久並存同名兩筆，其中一筆是**不存在的事件**。ASML 那筆的 score()
+   是 49、已高過 priced.json 的 45 分門檻，再過幾天就會被 daily 誤收成假定價。
+   放寬 ±10 天窗口不是解法（窗口小是為了擋週期性同名事件被連坐刪除），所以改成顯式指名。
+   這一組守四件事：(a) `drop` 真的下架得了窗口外的幽靈；(b) **它只碰得到 `gen` 的筆**——
+   events.json／curated.json 進來的筆與任何人工紀錄都不准被 drop 掉，少了這一條，
+   更正層就取得了刪除官方資料與歷史的能力；(c) 標題必須一致，不會誤殺別的事件；
+   (d) `drop` 這個欄位本身不准洩漏進事件物件。
+   把 mergeRemote 裡那段 `clean.forEach(f=>{if(!f.drop.length)return;...})` 退掉，(a) 會紅。 */
+{
+  const base = T.getEVENTS();
+  const G = (date, extra) => Object.assign(
+    { date, title: "測試 幽靈財報", kind: "N", cat: "earn2", t: "AMC", est: true,
+      note: "", checks: [], src: "", gen: true }, extra || {});
+  const F = (date, extra) => Object.assign(
+    { date, title: "測試 幽靈財報", kind: "N", cat: "earn2", t: "AMC", est: true,
+      note: "", checks: [], src: "" }, extra || {});
+
+  /* (a) 相差 20 天（遠超 ±10 天窗口）的 gen 幽靈，drop 指名後必須消失 */
+  T.setEVENTS([G(D(10))]);
+  T.mergeRemote([F(D(30), { drop: [D(10)] })]);
+  let after = T.getEVENTS().filter((e) => e.title === "測試 幽靈財報");
+  eq("38 drop 下架得了 ±10 天窗口外的規則引擎幽靈", after.length, 1);
+  eq("38 留下來的是更正層給的那一天", after.length === 1 ? after[0].date : null, D(30));
+
+  /* 沒有 drop 的話，同一組輸入必須留下兩筆——這條反過來證明上面那兩條是 drop 的功勞，
+     不是 ±10 天窗口本來就做得到的事。 */
+  T.setEVENTS([G(D(10))]);
+  T.mergeRemote([F(D(30))]);
+  eq("38 不帶 drop 時窗口外的幽靈依然留著（證明上面是 drop 的作用）",
+    T.getEVENTS().filter((e) => e.title === "測試 幽靈財報").length, 2);
+
+  /* (b) 只碰得到 gen 的筆：不帶 gen 的（events.json／curated.json／人工紀錄）必須活著 */
+  T.setEVENTS([F(D(10))]);
+  T.mergeRemote([F(D(30), { drop: [D(10)] })]);
+  eq("38 drop 碰不到不是規則引擎生成的筆（官方資料與人工紀錄受保護）",
+    T.getEVENTS().filter((e) => e.title === "測試 幽靈財報").length, 2);
+
+  /* 已經過去的 gen 幽靈也下架得了（幽靈不會因為日期過去就變成歷史事實），
+     但同一個日期若是人工紀錄進來的，一樣不准動。 */
+  T.setEVENTS([G(D(-40))]);
+  T.mergeRemote([F(D(-10), { drop: [D(-40)] })]);
+  eq("38 過去的 gen 幽靈也下架得了", 
+    T.getEVENTS().filter((e) => e.title === "測試 幽靈財報").length, 1);
+  T.setEVENTS([F(D(-40))]);
+  T.mergeRemote([F(D(-10), { drop: [D(-40)] })]);
+  eq("38 過去的人工紀錄不准被 drop 掉",
+    T.getEVENTS().filter((e) => e.title === "測試 幽靈財報").length, 2);
+
+  /* (c) 標題必須一致：drop 不會誤殺同一天別的事件 */
+  T.setEVENTS([G(D(10)), Object.assign(G(D(10)), { title: "測試 無辜事件" })]);
+  T.mergeRemote([F(D(30), { drop: [D(10)] })]);
+  after = T.getEVENTS();
+  eq("38 drop 不會誤殺同一天不同名的事件",
+    after.filter((e) => e.title === "測試 無辜事件").length, 1);
+  eq("38 同名的那一筆仍然被下架", after.filter((e) => e.title === "測試 幽靈財報").length, 1);
+
+  /* 日期不吻合的 drop 是空操作，不可以「差不多就刪」 */
+  T.setEVENTS([G(D(10))]);
+  T.mergeRemote([F(D(30), { drop: [D(11)] })]);
+  eq("38 drop 的日期對不上就什麼都不刪（不做模糊比對）",
+    T.getEVENTS().filter((e) => e.title === "測試 幽靈財報").length, 2);
+
+  /* (d) drop 欄位不准洩漏進事件物件 */
+  T.setEVENTS([G(D(10))]);
+  T.mergeRemote([F(D(30), { drop: [D(10)] })]);
+  ok("38 drop 欄位沒有洩漏進事件物件",
+    T.getEVENTS().every((e) => e.drop === undefined));
+
+  T.setEVENTS(base);
+}
+
+/* ═══ 第 38b 組 · 真實資料上的那一筆：ASML 2027-01-13 幽靈必須已經不在日曆上 ═══
+   第 38 組守的是機制，這一組守的是「機制真的套用在那筆實際撞到的資料上」。
+   curated.json 的 2027-01-27 ASML 財報必須帶著 drop:["2027-01-13"]，
+   而 2027-01-13 那筆規則引擎推算的 ASML 不准出現在日曆上。
+   ±10 天窗口本身不准被放寬——那是第 10b(4) 與第 21 組守的，這裡只再確認一次窗口還在。 */
+{
+  const readOr2 = (f) => {
+    try { return fs.readFileSync(path.join(ROOT, f), "utf8"); } catch (e) { return null; }
+  };
+  const curRaw = readOr2("data/curated.json");
+  const htmlSrc = readOr2("index.html");
+  ok("38b mergeRemote 的 ±10 天窗口沒有被放寬（drop 是額外的路徑，不是替代）",
+    htmlSrc !== null && /d<=10\*864e5&&d<bd/.test(htmlSrc));
+  ok("38b mergeRemote 的 drop 只認 gen 的筆",
+    htmlSrc !== null && /if\(!e\.gen\|\|e\.title!==f\.title\|\|drop\.has\(e\)\)continue;/.test(htmlSrc));
+  if (curRaw === null) {
+    console.log("  （38b 其餘斷言跳過：缺檔）");
+  } else {
+    let cur = null;
+    try { const j = JSON.parse(curRaw); cur = Array.isArray(j) ? j : j.items; } catch (e) {}
+    ok("38b curated.json 是合法 JSON", Array.isArray(cur));
+    if (Array.isArray(cur)) {
+      const asml = cur.find((e) => e.date === "2027-01-27" && e.title === "ASML 財報");
+      ok("38b curated.json 的 ASML 更正條目還在", !!asml);
+      ok("38b 那筆帶著 drop:[\"2027-01-13\"]",
+        !!asml && Array.isArray(asml.drop) && asml.drop.indexOf("2027-01-13") >= 0);
+      /* 疊完整個日曆之後，那筆幽靈必須真的不見。
+         基線用 buildBaseline 自己重算（不要 setEVENTS([]) 從空的開始——那樣幽靈
+         根本不存在，這兩條會變成永遠綠的空斷言，什麼也沒守住）。 */
+      const base2 = T.getEVENTS();
+      let bl2 = [];
+      try { bl2 = T.buildBaseline(2027, 2027); } catch (e) {}
+      const ghost = bl2.filter((e) => e.title === "ASML 財報" && e.date === "2027-01-13");
+      ok("38b 規則引擎本來真的會推出 2027-01-13 這筆 ASML（前提成立，不是空斷言）",
+        ghost.length === 1 && ghost[0].gen === true,
+        "找到 " + ghost.length + " 筆");
+      T.setEVENTS(bl2);
+      try {
+        const ev = JSON.parse(readOr2("data/events.json"));
+        T.mergeRemote(ev.events || []);
+      } catch (e) {}
+      T.mergeRemote(cur);
+      const all = T.getEVENTS().filter((e) => e.title === "ASML 財報");
+      ok("38b 2027-01-13 的 ASML 幽靈已經不在日曆上",
+        all.length > 0 && all.every((e) => e.date !== "2027-01-13"),
+        all.map((e) => e.date).join("／"));
+      ok("38b 2027-01-27 的 ASML 更正仍然在日曆上",
+        all.some((e) => e.date === "2027-01-27"));
+      T.setEVENTS(base2);
+    }
+  }
+}
+
 /* ── 報告 ── */
 console.log("");
 if (fails.length) {

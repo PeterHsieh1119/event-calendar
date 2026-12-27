@@ -578,7 +578,7 @@ const HARDCODED_KEY = "";
 /* 跟 sw.js 的 CACHE 同一個字串。按「更新」時會去抓 sw.js 比對，
    不一樣就代表網站本身有新版，要清快取並重新載入——只重抓資料是不夠的。
    兩邊走鐘的話煙霧測試會擋下來。 */
-const APP_VER = "evcal-002f9f91";
+const APP_VER = "evcal-f7083932";
 
 const WATCH=[
  {s:"NVDA",n:"NVDA",anchor:"2026-08-26",cat:"earn3",t:"AMC"},
@@ -2125,7 +2125,8 @@ function mergeRemote(list){
   const clean=list.filter(e=>e&&e.date&&e.title&&e.kind).map(e=>({
     date:e.date.slice(0,10),kind:e.kind,title:e.title,cat:e.cat||"ism",
     est:!!e.est,note:e.note||"",checks:Array.isArray(e.checks)?e.checks:[],src:e.src||"",
-    t:e.t||"",pxd:(e.pxd!=null&&isFinite(e.pxd))?+e.pxd:null}));
+    t:e.t||"",pxd:(e.pxd!=null&&isFinite(e.pxd))?+e.pxd:null,
+    drop:Array.isArray(e.drop)?e.drop.filter(d=>typeof d==="string").map(d=>d.slice(0,10)):[]}));
   /* 日期更正：同名事件落在 ±10 天內就當成同一件事，保留 curated 給的日期、下架舊的那筆。
      兩個限制是刻意的：
      1. 只下架「最接近的那一筆」。同名事件會週期性重複（初領失業金每 7 天一筆，
@@ -2176,6 +2177,32 @@ function mergeRemote(list){
     }
     if(best)drop.add(best);
   });
+  /* 4. 顯式下架 `drop:["YYYY-MM-DD",...]`：更正層指名要移除的同名事件，不看日期距離。
+        2026-12-27 補上。為什麼需要：上面那條 ±10 天窗口是為了「改期」設計的，
+        但規則引擎的推算日跟真實日期差超過 10 天的情況是真實存在而且會重複發生的——
+        JOLTS（公布落後 5~6 週，跟月頻假設脫鉤，2026-12-08 推算 vs 2027-01-05 官方，差 28 天）、
+        ASML（anchor+91 推 2027-01-13，但公司慣例把 Q4／全年財報排在 1 月底，
+        第三方日曆一致指向 2027-01-26~27，差 14 天）。兩筆都落在窗口外，於是 curated 的更正
+        下架不掉規則引擎那一筆，日曆上永久並存同名兩筆，其中一筆是**不存在的事件**。
+        **為什麼現在才做**：ASML 那筆幽靈的 score() 是 49，已經高過 priced.json 的 45 分門檻，
+        而它 2026-12-30 前後就會進入 daily 的 14 天窗口——到那時候它會從「畫面上多一筆」
+        升級成「被收進 priced.json 的假定價」，這是從顯示錯誤變成資料錯誤的那條線。
+        **為什麼不是放寬 ±10 天窗口**：窗口小是刻意的，為的是擋週期性同名事件被連坐刪除
+        （初領失業金每 7 天一筆，整串都在 ±10 天內）。放寬它會把隔壁那幾週一起掃掉，
+        是比現在更糟的壞法。所以改成由更正層顯式指名，窗口本身一個字都不動。
+        **只動得了規則引擎自己生成的筆（`gen`）**：那些筆每次載入都由 buildBaseline 重算一次，
+        不是任何人記錄下來的事實（同 1006 行的註解）。events.json／curated.json 進來的筆、
+        以及任何已經被記錄下來的歷史，`drop` 一律碰不到——這條限制是刻意的，
+        少了它，更正層就取得了刪除官方資料與歷史紀錄的能力，那是比它要修的 bug 更大的洞。
+        標題也必須一致：一筆更正只下架得了同一個事件名的幽靈。 */
+  clean.forEach(f=>{
+    if(!f.drop.length)return;
+    for(const e of EVENTS){
+      if(!e.gen||e.title!==f.title||drop.has(e))continue;
+      if(f.drop.indexOf(e.date)>=0)drop.add(e);
+    }
+  });
+  clean.forEach(f=>{delete f.drop;});
   const keep=EVENTS.filter(e=>!drop.has(e));
   /* 同名同日時「後來的覆蓋先前的」，不是直接丟掉。
      clean 排在 keep 後面，所以 events.json 蓋得掉規則引擎、
