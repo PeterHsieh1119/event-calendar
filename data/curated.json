@@ -1,16 +1,6 @@
 {
- "generated": "2026-12-29T23:07:53Z",
+ "generated": "2026-12-31T23:07:08Z",
  "items": [
-  {
-   "date": "2026-11-01",
-   "kind": "N",
-   "cat": "opec",
-   "t": "BMO",
-   "est": false,
-   "title": "OPEC+ 七國視訊會議",
-   "note": "【怎麼進來的】每日前瞻掃描（任務二），下一場七國（沙烏地、俄羅斯、伊拉克、科威特、哈薩克、阿爾及利亞、阿曼）視訊會議，接續 9/6 那一筆的月頻節奏。【已知背景，10/4 那場的結果】上一場會議已於 10/4（週日）召開並決定 11 月產量目標維持不變（CNBC／UPI／The National 2026-10-04 一致報導），這次 11/1 這場要定的是 12 月的產量目標，日期落在觀察窗口（11/5）之內，先記一筆避免規則引擎漏掉。【怎麼讀】維持產量不變本身是延續既有政策、沒有意外成分，傳導路徑跟 9/6 那筆一樣主要走原油供給面；真正要看的是會後聲明有沒有鬆口第四季之後的配額安排，不是這次會議本身。",
-   "src": "EBC『When Is the Next OPEC Meeting? 2026 Schedule and Impact』（第三級，WebSearch 摘要，2026-10-05 查詢）／10/4 那場結果：CNBC『OPEC+ agrees to keep November oil output targets steady』、UPI、The National、TASS 2026-10-04 交叉驗證（第三級，WebSearch 摘要，未讀 opec.org 官方原文）"
-  },
   {
    "date": "2026-11-02",
    "kind": "N",
@@ -663,6 +653,26 @@
    "t": "AMC",
    "note": "日期更正，不是新事件。規則引擎用「上季實際公告日 2026-10-29 ＋91 天」推到 2027-01-28，但查 Amazon 近兩年 Q3→Q4 財報的真實間隔不是 91 天：Q3 2025（2025-10-30）→Q4 2025（2026-02-05）隔 98 天；Q3 2026 官方確認 2026-10-29（Amazon IR 官網新聞稿／businesswire，第一級），套同樣約 98 天的 Q4 間隔推到 2027-02-04（四），跟第三方日曆 days.to 給的『預計 2027-02-04（四）美東盤後，尚未官方確認』吻合。這是跟 2026-12-15 ASML、2026-12-28 Google 同一類已知模式（Q4／年度財報系統性比 91 天 anchor 晚，不限歐股，美股公司如 Amazon／Google 也有，只是幅度較小）：差距 7 天，在 mergeRemote ±10 天自動下架規則引擎假事件的範圍內，不需要額外的 drop 欄位。est 仍標 true，因為 Amazon 自己的 IR 頁尚未發布 Q4 2026 的正式公告（official announcement 通常提前約 2 週才會發），只有第三方日曆的推算，等官方公告再改 est:false。",
    "src": "days.to『Amazon Earnings Q4 2026』（第三級，WebSearch 摘要，未讀原文，2026-12-29 查詢）／Amazon IR 官網 Q3 2026 法說會公告（businesswire.com 2026-10-15、ir.aboutamazon.com，第一級，WebSearch 摘要，未讀原文，amazon 官網連不出去）／Amazon Q3 2025→Q4 2025 歷史間隔（Q3 2025-10-30、Q4 2026-02-05，businesswire／ir.aboutamazon.com 轉載，第一級，WebSearch 摘要）"
+  },
+  {
+   "date": "2027-01-28",
+   "kind": "D",
+   "cat": "pce",
+   "t": "08:30",
+   "est": false,
+   "title": "PCE 物價指數",
+   "note": "日期更正：規則引擎把12月PCE推到月底最後一個營業日2027-01-29（est），BEA官方排程其實是2027-01-28（四）美東08:30，早了1天。查BEA排程頁（node 43417等多個獨立頁面，WebSearch交叉確認）「Personal Income and Outlays, December 2026」固定列在01-28 08:30，與2026-12-23那筆note裡已經記錄過的「12月期2027/01/28」一致（同一份排程，這次只是把它從note文字正式收進curated當成日期更正，不是新資訊）。另外查到BEA同一份排程把「GDP(Advance Estimate), 4th Quarter and Year 2026」也排在同一天01-28 08:30（見另一筆Q4 GDP初值更正），兩者同日同時公布不是巧合——查到的Q1/2027排程（GDP Advance＋3月PCE同列04-29）顯示這是BEA的固定模式，不是這次特例。",
+   "src": "BEA官方發布排程（bea.gov/node/43417，第一級，WebSearch摘要命中「Personal Income and Outlays, December 2026」01-28 08:30、BEA 27-03，bea.gov在這個環境連不出去、未讀原文）／data/curated.json 2026-12-23既有PCE筆目note裡已預先記錄過同一個日期，本次交叉確認一致"
+  },
+  {
+   "date": "2027-01-28",
+   "kind": "D",
+   "cat": "gdp",
+   "t": "08:30",
+   "est": false,
+   "title": "Q4 GDP 初值",
+   "note": "日期更正：規則引擎用buildBaseline固定規則（1/4/7/10月最後一個營業日）把Q4 GDP初值推到2027-01-29（est），BEA官方排程其實是2027-01-28（四）美東08:30，早了1天。WebSearch查到bea.gov多個排程頁（node 43416等）一致列出「GDP(Advance Estimate), 4th Quarter and Year 2026」排程日期01-28 08:30、release編號BEA 27-02，與同一天公布的12月PCE（見另一筆）是BEA固定模式（同一份排程裡Q1/2027的GDP Advance與3月PCE同樣排在同一天04-29），不是誤讀混淆。這是Q4／年度GDP初值，不是修正值，意外空間比修正值大，過45分門檻時要收進priced.json。",
+   "src": "BEA官方發布排程（bea.gov/node/43416，第一級，WebSearch摘要命中「GDP (Advance Estimate), 4th Quarter and Year 2026」01-28 08:30、BEA 27-02，bea.gov在這個環境連不出去、未讀原文）"
   }
  ]
 }
